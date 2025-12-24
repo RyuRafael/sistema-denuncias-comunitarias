@@ -1,4 +1,7 @@
 package com.sistema.denuncias.data.repository;
 
-public class DenunciaRepository {
+import com.sistema.denuncias.domain.entities.Denuncia;
+
+public interface DenunciaRepository {
+    Denuncia salvar(Denuncia denuncia);
 }
