@@ -1,5 +1,6 @@
 package com.sistema.denuncias.domain.usecases;
 
+import com.sistema.denuncias.domain.entities.Localizacao;
 import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
 
@@ -11,7 +12,7 @@ public class RegistrarDenunciaInput {
     public TipoOcorrencia tipoOcorrencia;
     public NivelUrgencia nivelUrgencia;
     public String descricao;
-    public List<String> imagens;
-    public String localizacao;
+    public String imagem;
+    public Localizacao localizacao;
 
 }

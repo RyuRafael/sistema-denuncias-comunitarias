@@ -1,6 +1,7 @@
 package com.sistema.denuncias.domain.entities;
 
 import com.sistema.denuncias.domain.enums.TipoUsuario;
+import com.sistema.denuncias.domain.usecases.CriarContaInput;
 
 public class Usuario {
 
@@ -9,9 +10,26 @@ public class Usuario {
     private String email;
     private String senha;
     private String cep;
-    private String endereco;
     private boolean bloqueado;
     private TipoUsuario tipo;
+
+    public Usuario(String nome, String email, String senha, String cep, TipoUsuario tipo, boolean bloqueado) {
+
+        if(!validaEmail()){
+            throw new RuntimeException("E-mail inválido");
+        }
+        if(!validaSenha()){
+            throw new RuntimeException("Senha inválido");
+        }
+
+        this.id = id;
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.cep = cep;
+        this.bloqueado = bloqueado;
+        this.tipo = tipo;
+    }
 
     public Long getId() {
         return id;
@@ -53,14 +71,6 @@ public class Usuario {
         this.cep = cep;
     }
 
-    public String getEndereco() {
-        return endereco;
-    }
-
-    public void setEndereco(String endereco) {
-        this.endereco = endereco;
-    }
-
     public void setBloqueado(boolean bloqueado) {
         this.bloqueado = bloqueado;
     }
@@ -72,13 +82,21 @@ public class Usuario {
     public void setTipo(TipoUsuario tipo) {
         this.tipo = tipo;
     }
-
-   public boolean isBloqueado(){
+    // Verificar se o usuário esta ativo
+    public boolean isBloqueado(){
         if(bloqueado == true){
             return true;
         }
         return false;
    }
 
+    // Verificar se o e-mail e valido
+    public Boolean validaEmail() {
+       return email != null && email.contains("@");
+    }
+
+    public Boolean validaSenha(){
+      return senha.length() > 8;
+    }
 }
 

@@ -1,0 +1,9 @@
+package com.sistema.denuncias.domain.usecases;
+
+public class CriarContaInput {
+
+    public String nome;
+    public String email;
+    public String senha;
+    public String cep;
+}

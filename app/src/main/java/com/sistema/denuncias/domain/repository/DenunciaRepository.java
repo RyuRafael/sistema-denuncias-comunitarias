@@ -1,4 +1,4 @@
-package com.sistema.denuncias.data.repository;
+package com.sistema.denuncias.domain.repository;
 
 import com.sistema.denuncias.domain.entities.Denuncia;
 

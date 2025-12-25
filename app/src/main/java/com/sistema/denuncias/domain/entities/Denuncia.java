@@ -1,54 +1,85 @@
-package com.sistema.denuncias.domain.entities;
+    package com.sistema.denuncias.domain.entities;
 
-import com.sistema.denuncias.domain.enums.NivelUrgencia;
-import com.sistema.denuncias.domain.enums.StatusDenuncia;
-import com.sistema.denuncias.domain.enums.TipoOcorrencia;
+    import android.os.Build;
 
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+    import androidx.annotation.RequiresApi;
 
-public class Denuncia {
-    private Long id;
-    private TipoOcorrencia tipoOcorrencia;
-    private String descricao;
-    private StatusDenuncia status;
-    private NivelUrgencia nivelUrgencia;
-    private LocalDateTime dataHora;
-    private Usuario usuario;
-    private Localizacao localizacao;
+    import com.sistema.denuncias.domain.enums.NivelUrgencia;
+    import com.sistema.denuncias.domain.enums.StatusDenuncia;
+    import com.sistema.denuncias.domain.enums.TipoOcorrencia;
 
-    List<Imagem> imagens = new ArrayList<>();
+    import java.time.LocalDateTime;
+    import java.util.ArrayList;
+    import java.util.List;
 
-    public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Usuario usuario){
-        this.tipoOcorrencia = tipoOcorrencia;
-        this.status = status;
-        this.nivelUrgencia = nivelUrgencia;
-        this.usuario = usuario;
 
+    public class Denuncia {
+        private Long id;
+        private TipoOcorrencia tipoOcorrencia;
+        private String descricao;
+        private StatusDenuncia status;
+        private NivelUrgencia nivelUrgencia;
+        private LocalDateTime dataHora;
+        private Usuario usuario;
+        private Localizacao localizacao;
+        private Imagem imagem;
+
+        @RequiresApi(api = Build.VERSION_CODES.O)
+        public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Localizacao localizacao, Imagem  imagem, Usuario usuario){
+
+            if(validarDescricao(descricao)){
+                throw new RuntimeException("Descrição obrigatória");
+            }
+            if(validarTipo(tipoOcorrencia)){
+                throw new RuntimeException("Tipo de ocorrência é obrigatório");
+            }
+            if (validarNivel(nivelUrgencia)){
+                throw new RuntimeException("Nível de urgência é obrigatórios");
+            }
+            validarDenpendenciasTemporarias(localizacao, imagem);
+
+            this.tipoOcorrencia = tipoOcorrencia;
+            this.nivelUrgencia = nivelUrgencia;
+            this.usuario = usuario;
+            this.status = StatusDenuncia.PENDENTE;
+            this.localizacao = localizacao;
+            this.imagem = imagem;
+            this.dataHora = LocalDateTime.now();
+
+        }
+
+        public Long getId() {
+            return id;
+        }
+
+        public StatusDenuncia getStatus() {
+            return status;
+        }
+
+        public String getDescricao() {
+            return descricao;
+        }
+
+        // Validar Descrição
+        private boolean validarDescricao(String descricao){
+            return descricao == null || descricao.isEmpty();
+        }
+        // Validar tipo de ocorrência
+        private  boolean validarTipo(TipoOcorrencia tipoOcorrencia){
+            return tipoOcorrencia == null;
+        }
+        // Validar tipo de ocorrência
+        private  boolean validarNivel(NivelUrgencia nivelUrgencia){
+            return nivelUrgencia == null;
+        }
+        // TODO: Validação temporária enquanto as entidades
+        // Localizacao e Imagem não possuem regras próprias
+        private void validarDenpendenciasTemporarias(Localizacao localizacao, Imagem imagem){
+            if(imagem == null){
+                throw new RuntimeException("Imagem obrigatória");
+            }
+            if(localizacao == null){
+                throw new RuntimeException("Localização obrigatoria");
+            }
+        }
     }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getDescricao() {
-        return descricao;
-    }
-
-    public StatusDenuncia getStatus() {
-        return status;
-    }
-
-    public void setLocalizacao(Localizacao localizacao) {
-        this.localizacao = localizacao;
-    }
-
-    public void setImagens(List<Imagem> imagens) {
-        this.imagens = imagens;
-    }
-
-    public void setStatus(StatusDenuncia status) {
-        this.status = status;
-    }
-}
