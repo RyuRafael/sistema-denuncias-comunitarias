@@ -1,7 +1,6 @@
 package com.sistema.denuncias.domain.entities;
 
 import com.sistema.denuncias.domain.enums.TipoUsuario;
-import com.sistema.denuncias.domain.usecases.CriarContaInput;
 
 public class Usuario {
 
@@ -92,11 +91,11 @@ public class Usuario {
 
     // Verificar se o e-mail e valido
     public Boolean validaEmail() {
-       return email != null && email.contains("@");
+        return email != null && email.contains("@");
     }
 
     public Boolean validaSenha(){
-      return senha.length() > 8;
+        return senha.length() > 8;
     }
 }
 

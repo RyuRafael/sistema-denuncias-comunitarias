@@ -19,10 +19,12 @@
         private String descricao;
         private StatusDenuncia status;
         private NivelUrgencia nivelUrgencia;
+        private boolean vericidade;
         private LocalDateTime dataHora;
         private Usuario usuario;
         private Localizacao localizacao;
         private Imagem imagem;
+
 
         @RequiresApi(api = Build.VERSION_CODES.O)
         public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Localizacao localizacao, Imagem  imagem, Usuario usuario){
@@ -58,6 +60,10 @@
 
         public String getDescricao() {
             return descricao;
+        }
+
+        public boolean isVericidade() {
+            return vericidade;
         }
 
         // Validar Descrição

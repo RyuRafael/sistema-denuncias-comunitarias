@@ -1,4 +1,4 @@
-package com.sistema.denuncias.domain.usecases;
+package com.sistema.denuncias.domain.usecases.usuario;
 
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
 import com.sistema.denuncias.domain.entities.Usuario;

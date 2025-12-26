@@ -1,4 +1,4 @@
-package com.sistema.denuncias.domain.usecases;
+package com.sistema.denuncias.domain.usecases.denuncia;
 
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
 

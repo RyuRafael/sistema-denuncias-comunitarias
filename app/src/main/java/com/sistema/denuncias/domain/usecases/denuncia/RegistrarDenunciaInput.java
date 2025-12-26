@@ -1,10 +1,8 @@
-package com.sistema.denuncias.domain.usecases;
+package com.sistema.denuncias.domain.usecases.denuncia;
 
 import com.sistema.denuncias.domain.entities.Localizacao;
 import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
-
-import java.util.List;
 
 public class RegistrarDenunciaInput {
 

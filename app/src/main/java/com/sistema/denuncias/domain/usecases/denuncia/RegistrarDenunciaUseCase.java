@@ -1,18 +1,18 @@
-package com.sistema.denuncias.domain.usecases;
+package com.sistema.denuncias.domain.usecases.denuncia;
 
+
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
 
 import com.sistema.denuncias.domain.entities.Denuncia;
 import com.sistema.denuncias.domain.entities.Imagem;
 import com.sistema.denuncias.domain.entities.Localizacao;
 import com.sistema.denuncias.domain.entities.Usuario;
-import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.domain.repository.DenunciaRepository;
 import com.sistema.denuncias.domain.repository.ImagemRepository;
 import com.sistema.denuncias.domain.repository.LocalizacaoRepository;
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class RegistrarDenunciaUseCase {
 
@@ -28,6 +28,7 @@ public class RegistrarDenunciaUseCase {
         this.imagemRepository = imagemRepository;
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public RegistrarDenunciaOutput execute(RegistrarDenunciaInput input) {
 
         // Buscar usuário.
