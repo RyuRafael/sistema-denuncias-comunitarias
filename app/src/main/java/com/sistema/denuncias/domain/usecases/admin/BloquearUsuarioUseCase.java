@@ -20,7 +20,7 @@ public class BloquearUsuarioUseCase {
     }
 
 
-    public BloquearUsuarioOutPut bloquear(BloquearUsuarioInput input){
+    public AdminOutPut bloquearUsuario(AdminInput input){
         Usuario usuario = usuarioRepository.buscarPorId(input.idUsuario);
 
         if(usuario == null){
@@ -28,7 +28,7 @@ public class BloquearUsuarioUseCase {
         }
 
         int quantidade = 0;
-        for(Denuncia d: denunciaRepository.listarDenuncias(input.idUsuario)){
+        for(Denuncia d: denunciaRepository.listarDenunciasUser(input.idUsuario)){
             if(!d.isVericidade()){
                 quantidade += 1;
             }
@@ -37,7 +37,7 @@ public class BloquearUsuarioUseCase {
             usuario.setBloqueado(true);
         }
 
-        return new BloquearUsuarioOutPut(usuario.getId(), usuario.isBloqueado());
+        return new AdminOutPut(usuario.getId(), usuario.isBloqueado());
 
     }
 }

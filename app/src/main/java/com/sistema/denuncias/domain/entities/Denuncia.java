@@ -25,9 +25,7 @@
         private Localizacao localizacao;
         private Imagem imagem;
 
-
-        @RequiresApi(api = Build.VERSION_CODES.O)
-        public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Localizacao localizacao, Imagem  imagem, Usuario usuario){
+        public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Localizacao localizacao, Imagem  imagem, Usuario usuario, LocalDateTime dataHora){
 
             if(validarDescricao(descricao)){
                 throw new RuntimeException("Descrição obrigatória");
@@ -46,7 +44,7 @@
             this.status = StatusDenuncia.PENDENTE;
             this.localizacao = localizacao;
             this.imagem = imagem;
-            this.dataHora = LocalDateTime.now();
+            this.dataHora = dataHora;
 
         }
 
@@ -56,6 +54,10 @@
 
         public StatusDenuncia getStatus() {
             return status;
+        }
+
+        public void setStatus(StatusDenuncia status) {
+            this.status = status;
         }
 
         public String getDescricao() {

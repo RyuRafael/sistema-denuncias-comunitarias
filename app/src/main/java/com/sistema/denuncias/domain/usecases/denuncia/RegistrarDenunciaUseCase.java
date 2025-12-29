@@ -14,6 +14,8 @@ import com.sistema.denuncias.domain.repository.ImagemRepository;
 import com.sistema.denuncias.domain.repository.LocalizacaoRepository;
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
 
+import java.time.LocalDateTime;
+
 public class RegistrarDenunciaUseCase {
 
     private final UsuarioRepository usuarioRepository;
@@ -28,7 +30,6 @@ public class RegistrarDenunciaUseCase {
         this.imagemRepository = imagemRepository;
     }
 
-    @RequiresApi(api = Build.VERSION_CODES.O)
     public RegistrarDenunciaOutput execute(RegistrarDenunciaInput input) {
 
         // Buscar usuário.
@@ -46,7 +47,7 @@ public class RegistrarDenunciaUseCase {
         }
 
         // Cria denúncia
-        Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao,localizacao,imagem, usuario);
+        Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao,localizacao,imagem, usuario, LocalDateTime.now());
 
         Denuncia salva = denunciaRepository.salvar(denuncia);
 

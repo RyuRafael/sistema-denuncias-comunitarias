@@ -1,4 +1,63 @@
 package com.sistema.denuncias.domain.entities;
 
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
+
+import com.sistema.denuncias.domain.enums.NivelPerigo;
+
+import java.time.LocalDateTime;
+
 public class Alerta {
+    private Long id;
+    private String titulo;
+    private String descricao;
+    private NivelPerigo nivelPerigo;
+    private LocalDateTime dataHora;
+
+    public Alerta(String titulo, String descricao, NivelPerigo nivelPerigo, LocalDateTime dataHora) {
+
+        if(validarTitulo(titulo)){
+           throw new RuntimeException("Titulo é obrigatório");
+        }
+        if (validarDescricao(descricao)){
+            throw new RuntimeException("Descrição é obrigatória");
+        }
+        if (validarNivel(nivelPerigo)){
+            throw new RuntimeException("Nível de perigo é obrigatório");
+        }
+
+        this.titulo = titulo;
+        this.descricao = descricao;
+        this.nivelPerigo = nivelPerigo;
+        this.dataHora = dataHora;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public NivelPerigo getNivelPerigo() {
+        return nivelPerigo;
+    }
+
+    // Validar informações
+    private boolean validarTitulo(String titulo){
+        return titulo == null || titulo.isEmpty();
+    }
+    private boolean validarDescricao(String descricao){
+        return descricao == null || descricao.isEmpty();
+    }
+    private boolean validarNivel(NivelPerigo nivelPerigo){
+        return nivelPerigo == null;
+    }
+
 }

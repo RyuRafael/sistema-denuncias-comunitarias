@@ -1,4 +1,11 @@
 package com.sistema.denuncias.domain.repository;
 
-public class AlertaRepository {
+import com.sistema.denuncias.domain.entities.Alerta;
+
+import java.util.List;
+
+public interface AlertaRepository {
+
+    Alerta salvar(Alerta alerta);
+    List<Alerta> listaAlarte();
 }

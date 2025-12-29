@@ -5,6 +5,13 @@ import com.sistema.denuncias.domain.entities.Denuncia;
 import java.util.List;
 
 public interface DenunciaRepository {
+
+    // Salvar Denúncia
     Denuncia salvar(Denuncia denuncia);
-    List<Denuncia> listarDenuncias(Long idUsuario);
+
+    // Listar Denúncia por id
+    Denuncia buscarDenuncia(Long idDenuncia);
+
+    // Listar todas as denúncias de um usuário
+    List<Denuncia> listarDenunciasUser(Long idUsuario);
 }
