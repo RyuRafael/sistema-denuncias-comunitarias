@@ -9,7 +9,7 @@ import java.util.List;
 
 public class DenunciaRepositoryImpl implements DenunciaRepository {
 
-    // TODO: Implementação temporaria usando lista como memória
+    // TODO: Implementação temporaria usando lista como memória.
     List<Denuncia> denuncias = new ArrayList<>();
 
     // Implementando o método salvar denúncia

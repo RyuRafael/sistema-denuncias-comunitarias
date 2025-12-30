@@ -3,8 +3,8 @@ package com.sistema.denuncias.domain.entities;
 public class Imagem {
 
     private Long id;
-    private String url;
+    private byte[] url;
     private double tamanho;
-    public Imagem(String url) {
+    public Imagem(byte[] url) {
     }
 }

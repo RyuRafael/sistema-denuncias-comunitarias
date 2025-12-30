@@ -7,8 +7,9 @@ public class Localizacao {
     private double longitude;
     private String endereco;
 
-    public Localizacao(String localizacao) {
-        this.localizacao = localizacao;
+    public Localizacao(double autitude, double longitude) {
+        this.autitude = autitude;
+        this.longitude = longitude;
     }
 
     public String getLocalizacao() {
