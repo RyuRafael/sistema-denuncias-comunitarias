@@ -25,7 +25,7 @@
         private Localizacao localizacao;
         private Imagem imagem;
 
-        public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Localizacao localizacao, Imagem  imagem, Usuario usuario, LocalDateTime dataHora){
+        public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Usuario usuario, LocalDateTime dataHora){
 
             if(validarDescricao(descricao)){
                 throw new RuntimeException("Descrição obrigatória");
@@ -40,16 +40,19 @@
 
             this.tipoOcorrencia = tipoOcorrencia;
             this.nivelUrgencia = nivelUrgencia;
+            this.descricao = descricao;
             this.usuario = usuario;
             this.status = StatusDenuncia.PENDENTE;
-            this.localizacao = localizacao;
-            this.imagem = imagem;
             this.dataHora = dataHora;
 
         }
 
         public Long getId() {
             return id;
+        }
+
+        public void setId(Long id) {
+            this.id = id;
         }
 
         public StatusDenuncia getStatus() {
@@ -64,8 +67,22 @@
             return descricao;
         }
 
+        public Usuario getUsuario() {
+            return usuario;
+        }
+
         public boolean isVericidade() {
             return vericidade;
+        }
+
+        // Anexar imagem
+        public void anexarImagem(Imagem imagem){
+            this.imagem = imagem;
+        }
+
+        // Definir localização
+        public void definirLocalizacao(Localizacao localizacao){
+            this.localizacao = localizacao;
         }
 
         // Validar Descrição

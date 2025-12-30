@@ -49,6 +49,10 @@ public class Alerta {
         return nivelPerigo;
     }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
     // Validar informações
     private boolean validarTitulo(String titulo){
         return titulo == null || titulo.isEmpty();

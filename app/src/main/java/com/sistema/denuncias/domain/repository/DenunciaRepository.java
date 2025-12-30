@@ -12,6 +12,9 @@ public interface DenunciaRepository {
     // Listar Denúncia por id
     Denuncia buscarDenuncia(Long idDenuncia);
 
+    // Listar todas as denúncias
+    List<Denuncia> listarDenuncias();
+
     // Listar todas as denúncias de um usuário
     List<Denuncia> listarDenunciasUser(Long idUsuario);
 }
