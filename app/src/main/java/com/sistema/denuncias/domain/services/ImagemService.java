@@ -4,5 +4,5 @@ import com.sistema.denuncias.domain.entities.Imagem;
 
 public interface ImagemService {
 
-    Imagem criarImagem(byte[] arquivo);
+    Imagem anexarImagem(byte[] arquivo);
 }

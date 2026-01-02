@@ -8,7 +8,7 @@ public class ImagemServiceImpl implements ImagemService {
     // TODO: Implementação temporária.
     // Futuramente este service poderá salvar a imagem em banco, storage ou API externa.
     @Override
-    public Imagem criarImagem(byte[] arquivo) {
+    public Imagem anexarImagem(byte[] arquivo) {
         Imagem  imagem = new Imagem(arquivo);
         return  imagem;
     }

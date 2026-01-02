@@ -4,5 +4,5 @@ import com.sistema.denuncias.domain.entities.Localizacao;
 
 public interface LocalizacaoService {
 
-    Localizacao criarLocalizacao(Double latitude, Double longitude);
+    Localizacao anexarLocalizacao(Double latitude, Double longitude);
 }
