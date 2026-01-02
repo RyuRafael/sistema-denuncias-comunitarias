@@ -20,10 +20,10 @@
         private StatusDenuncia status;
         private NivelUrgencia nivelUrgencia;
         private boolean vericidade;
-        private LocalDateTime dataHora;
         private Usuario usuario;
         private Localizacao localizacao;
         private Imagem imagem;
+        private LocalDateTime dataHora;
 
         public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Usuario usuario, LocalDateTime dataHora){
 
