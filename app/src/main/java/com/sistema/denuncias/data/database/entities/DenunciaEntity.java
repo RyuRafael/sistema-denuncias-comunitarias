@@ -15,6 +15,12 @@ public class DenunciaEntity {
     @ColumnInfo(name = "id_usuario")
     private Long idUsuario;
 
+    @ColumnInfo(name = "id_imagem")
+    private Long idImagem;
+
+    @ColumnInfo(name = "id_localizacao")
+    private Long idLocalizacao;
+
     @ColumnInfo(name = "tipo_ocorrencia")
     private String tipoOcorrencia;
 
@@ -52,6 +58,22 @@ public class DenunciaEntity {
         this.idUsuario = idUsuario;
     }
 
+    public Long getIdImagem() {
+        return idImagem;
+    }
+
+    public void setIdImagem(Long idImagem) {
+        this.idImagem = idImagem;
+    }
+
+    public Long getIdLocalizacao() {
+        return idLocalizacao;
+    }
+
+    public void setIdLocalizacao(Long idLocalizacao) {
+        this.idLocalizacao = idLocalizacao;
+    }
+
     public String getTipoOcorrencia() {
         return tipoOcorrencia;
     }
@@ -73,7 +95,7 @@ public class DenunciaEntity {
     }
 
     public void setStatusDenuncia(String statusDenuncia) {
-        statusDenuncia = statusDenuncia;
+        this.statusDenuncia = statusDenuncia;
     }
 
     public String getNivelUrgencia() {

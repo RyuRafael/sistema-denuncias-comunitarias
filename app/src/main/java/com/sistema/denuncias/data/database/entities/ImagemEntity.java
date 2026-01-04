@@ -12,12 +12,33 @@ public class ImagemEntity {
     @ColumnInfo(name = "id_imagem")
     private Long id;
 
-    @ColumnInfo(name = "id_denuncia")
-    private Long idDenuncia;
-
     @ColumnInfo(name = "url")
     private String url;
 
     @ColumnInfo(name = "arquivo")
     private byte[] arquivo;
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    public byte[] getArquivo() {
+        return arquivo;
+    }
+
+    public void setArquivo(byte[] arquivo) {
+        this.arquivo = arquivo;
+    }
 }

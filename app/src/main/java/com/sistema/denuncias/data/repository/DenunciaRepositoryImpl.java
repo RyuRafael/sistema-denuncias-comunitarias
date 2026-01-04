@@ -1,57 +1,117 @@
 package com.sistema.denuncias.data.repository;
 
+import com.sistema.denuncias.data.database.dao.DenunciaDao;
+import com.sistema.denuncias.data.database.dao.ImagemDao;
+import com.sistema.denuncias.data.database.entities.DenunciaEntity;
+import com.sistema.denuncias.data.database.entities.ImagemEntity;
 import com.sistema.denuncias.domain.entities.Denuncia;
+import com.sistema.denuncias.domain.entities.Imagem;
+import com.sistema.denuncias.domain.enums.NivelUrgencia;
+import com.sistema.denuncias.domain.enums.StatusDenuncia;
+import com.sistema.denuncias.domain.enums.TipoOcorrencia;
 import com.sistema.denuncias.domain.repository.DenunciaRepository;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class DenunciaRepositoryImpl implements DenunciaRepository {
 
-    // TODO: Implementação temporaria usando lista como memória.
-    List<Denuncia> denuncias = new ArrayList<>();
+    private final DenunciaDao denunciaDao;
 
-    // Implementando o método salvar denúncia
-    @Override
+    public DenunciaRepositoryImpl(DenunciaDao denunciaDao) {
+        this.denunciaDao = denunciaDao;
+    }
+
+    // Salvar denúncia no db
+
     public Denuncia salvar(Denuncia denuncia) {
-        if(denuncia.getId() == null){
-            denuncia.setId((long)(denuncias.size() + 1));
-            }
-        denuncias.add(denuncia);
+
+        DenunciaEntity entity = toEntity(denuncia);
+
+        if(denuncia.getImagem() != null){
+            entity.setIdImagem(denuncia.getImagem().getId());
+        }
+        if(denuncia.getLocalizacao() != null){
+            entity.setIdLocalizacao(denuncia.getLocalizacao().getId());
+        }
+
+        denunciaDao.salvar(entity);
+        denuncia.setId(entity.getId());
 
         return denuncia;
     }
 
     // Implementando o método buscar denúncia
-    @Override
+
     public Denuncia buscarDenuncia(Long idDenuncia) {
 
-        for(Denuncia list: denuncias){
-            if(list.getId().equals(idDenuncia)){
-                return list;
-            }
+        DenunciaEntity entity = denunciaDao.buscarDenuncia(idDenuncia);
+        
+        if(entity == null){
+            return null;
         }
-        return null;
+        
+        return toDomain(entity);
     }
 
     // Implementando o método de listar todas as denúncias
-    @Override
+
     public List<Denuncia> listarDenuncias() {
+        List<DenunciaEntity> entityList = denunciaDao.listarDenuncias();
+        List<Denuncia> denuncias = new ArrayList<>();
+
+        for(DenunciaEntity lista: entityList){
+            denuncias.add(toDomain(lista));
+        }
+
         return denuncias;
     }
 
     // Implementando o método de listar denúncias do usuário
-    @Override
+
     public List<Denuncia> listarDenunciasUser(Long idUsuario) {
+        List<DenunciaEntity> entityList = denunciaDao.denunciasUsuario(idUsuario);
+        List<Denuncia> denuncias = new ArrayList<>();
 
-        List<Denuncia> denunciasUsuario = new ArrayList<>();
-
-        for(Denuncia list: denuncias){
-            if(list.getUsuario().getId().equals(idUsuario)){
-                denunciasUsuario.add(list);
-            }
+        for(DenunciaEntity lista: entityList){
+            denuncias.add(toDomain(lista));
         }
-        return denunciasUsuario;
+        return  denuncias;
+    }
+
+    // Enviar dados da denúncia para toEntity
+    private DenunciaEntity toEntity(Denuncia denuncia){
+        DenunciaEntity entity = new DenunciaEntity();
+
+        String tipoOcorrencia = denuncia.getTipoOcorrencia().name();
+        String nivelUrgencia = denuncia.getNivelUrgencia().name();
+        String statusDenuncia = denuncia.getStatus().name();
+
+        entity.setId(denuncia.getId());
+        entity.setIdUsuario(denuncia.getUsuario().getId());
+        entity.setTipoOcorrencia(tipoOcorrencia);
+        entity.setNivelUrgencia(nivelUrgencia);
+        entity.setDescricao(denuncia.getDescricao());
+        entity.setStatusDenuncia(statusDenuncia);
+        entity.setVericidade(denuncia.isVericidade());
+
+
+        return entity;
+    }
+
+    // Pega dados do banco de dados e reconstrói o usuário
+    private Denuncia toDomain(DenunciaEntity entity){
+
+        Denuncia denuncia = new Denuncia(); // Sobre carga com construtor vazio
+                                            // Apenas para populaçaõ do banco
+
+        denuncia.setId(entity.getId());
+        denuncia.setTipoOcorrencia(TipoOcorrencia.valueOf(entity.getTipoOcorrencia()));
+        denuncia.setNivelUrgencia(NivelUrgencia.valueOf(entity.getNivelUrgencia()));
+        denuncia.setDescricao(entity.getDescricao());
+        denuncia.setStatus(StatusDenuncia.valueOf(entity.getStatusDenuncia()));
+        denuncia.setVericidade(entity.isVericidade());
+
+        return denuncia;
     }
 }

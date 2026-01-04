@@ -12,22 +12,31 @@ public class Usuario {
     private boolean bloqueado;
     private TipoUsuario tipo;
 
-    public Usuario(String nome, String email, String senha, String cep, TipoUsuario tipo, boolean bloqueado) {
+    public Usuario(String nome, String email, String senha, String cep) {
 
-        if(!validaEmail()){
+        if(!validaEmail(email)){
             throw new RuntimeException("E-mail inválido");
         }
-        if(!validaSenha()){
+        if(!validaSenha(senha)){
             throw new RuntimeException("Senha inválido");
         }
 
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.cep = cep;
+    }
+
+    public Usuario(Long id, String nome, String email, String senha, String cep, boolean bloqueado) {
         this.id = id;
         this.nome = nome;
         this.email = email;
         this.senha = senha;
         this.cep = cep;
         this.bloqueado = bloqueado;
-        this.tipo = tipo;
+    }
+
+    public Usuario() {
     }
 
     public Long getId() {
@@ -90,12 +99,12 @@ public class Usuario {
    }
 
     // Verificar se o e-mail e valido
-    public Boolean validaEmail() {
+    public Boolean validaEmail(String email) {
         return email != null && email.contains("@");
     }
 
-    public Boolean validaSenha(){
-        return senha.length() > 8;
+    public Boolean validaSenha(String senha){
+        return senha.length() >= 8;
     }
 }
 

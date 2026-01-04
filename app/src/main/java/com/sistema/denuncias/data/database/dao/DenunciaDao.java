@@ -9,15 +9,19 @@ import java.util.List;
 
 public interface DenunciaDao {
 
+    // Salvar nova denúncia
     @Insert()
     void salvar(DenunciaEntity denuncia);
 
+    // Selecionar denúncias por id
     @Query("SELECT * FROM denuncia WHERE id_denuncia = :id LIMIT 1")
-    void buscarDenuncia(Long id);
+    DenunciaEntity buscarDenuncia(Long id);
 
+    // Selecionar todas as denúncias
     @Query("SELECT * FROM denuncia")
-    List<DenunciaEntity> denuncias();
+    List<DenunciaEntity> listarDenuncias();
 
+    // Selecionar todas as denúncias de um usuário
     @Query("SELECT * FROM denuncia WHERE id_usuario = :idUsuario LIMIT 1")
-    List<DenunciaEntity> denunciasUsuario();
+    List<DenunciaEntity> denunciasUsuario(Long idUsuario);
 }

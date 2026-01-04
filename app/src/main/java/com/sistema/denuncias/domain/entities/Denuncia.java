@@ -36,7 +36,9 @@
             if (validarNivel(nivelUrgencia)){
                 throw new RuntimeException("Nível de urgência é obrigatórios");
             }
-            validarDenpendenciasTemporarias(localizacao, imagem);
+            if (usuario == null) {
+                throw new RuntimeException("Usuário obrigatório");
+            }
 
             this.tipoOcorrencia = tipoOcorrencia;
             this.nivelUrgencia = nivelUrgencia;
@@ -44,7 +46,9 @@
             this.usuario = usuario;
             this.status = StatusDenuncia.PENDENTE;
             this.dataHora = dataHora;
+        }
 
+        public Denuncia() {
         }
 
         public Long getId() {
@@ -55,6 +59,22 @@
             this.id = id;
         }
 
+        public TipoOcorrencia getTipoOcorrencia() {
+            return tipoOcorrencia;
+        }
+
+        public void setTipoOcorrencia(TipoOcorrencia tipoOcorrencia) {
+            this.tipoOcorrencia = tipoOcorrencia;
+        }
+
+        public String getDescricao() {
+            return descricao;
+        }
+
+        public void setDescricao(String descricao) {
+            this.descricao = descricao;
+        }
+
         public StatusDenuncia getStatus() {
             return status;
         }
@@ -63,25 +83,67 @@
             this.status = status;
         }
 
-        public String getDescricao() {
-            return descricao;
+        public NivelUrgencia getNivelUrgencia() {
+            return nivelUrgencia;
         }
 
-        public Usuario getUsuario() {
-            return usuario;
+        public void setNivelUrgencia(NivelUrgencia nivelUrgencia) {
+            this.nivelUrgencia = nivelUrgencia;
         }
 
         public boolean isVericidade() {
             return vericidade;
         }
 
-        // Anexar imagem
-        public void anexarImagem(Imagem imagem){
+        public void setVericidade(boolean vericidade) {
+            this.vericidade = vericidade;
+        }
+
+        public Usuario getUsuario() {
+            return usuario;
+        }
+
+        public void setUsuario(Usuario usuario) {
+            this.usuario = usuario;
+        }
+
+        public Localizacao getLocalizacao() {
+            return localizacao;
+        }
+
+        public void setLocalizacao(Localizacao localizacao) {
+            this.localizacao = localizacao;
+        }
+
+        public Imagem getImagem() {
+            return imagem;
+        }
+
+        public void setImagem(Imagem imagem) {
             this.imagem = imagem;
         }
 
-        // Definir localização
+        public LocalDateTime getDataHora() {
+            return dataHora;
+        }
+
+        public void setDataHora(LocalDateTime dataHora) {
+            this.dataHora = dataHora;
+        }
+
+        // Anexar imagem
+        public void anexarImagem(Imagem imagem){
+            if (imagem == null) {
+                throw new RuntimeException("Imagem inválida");
+            }
+            this.imagem = imagem;
+        }
+
+        // Anexar localização
         public void definirLocalizacao(Localizacao localizacao){
+            if (localizacao == null) {
+                throw new RuntimeException("Localização inválida");
+            }
             this.localizacao = localizacao;
         }
 
@@ -96,15 +158,5 @@
         // Validar tipo de ocorrência
         private  boolean validarNivel(NivelUrgencia nivelUrgencia){
             return nivelUrgencia == null;
-        }
-        // TODO: Validação temporária enquanto as entidades
-        // Localizacao e Imagem não possuem regras próprias
-        private void validarDenpendenciasTemporarias(Localizacao localizacao, Imagem imagem){
-            if(imagem == null){
-                throw new RuntimeException("Imagem obrigatória");
-            }
-            if(localizacao == null){
-                throw new RuntimeException("Localização obrigatoria");
-            }
         }
     }

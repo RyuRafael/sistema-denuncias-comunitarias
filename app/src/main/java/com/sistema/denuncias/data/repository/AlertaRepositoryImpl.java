@@ -1,6 +1,10 @@
 package com.sistema.denuncias.data.repository;
 
+import com.sistema.denuncias.data.database.dao.AlertaDao;
+import com.sistema.denuncias.data.database.entities.AlertaEntity;
 import com.sistema.denuncias.domain.entities.Alerta;
+import com.sistema.denuncias.domain.entities.Usuario;
+import com.sistema.denuncias.domain.enums.NivelPerigo;
 import com.sistema.denuncias.domain.repository.AlertaRepository;
 
 import java.util.ArrayList;
@@ -9,19 +13,65 @@ import java.util.List;
 
 public class AlertaRepositoryImpl implements AlertaRepository {
 
-    // TODO: Implementação temporaria usando lista como memória
-    List<Alerta> alertas = new ArrayList<>();
+    private final AlertaDao alertaDao;
 
-    @Override
+    public AlertaRepositoryImpl(AlertaDao alertaDao) {
+        this.alertaDao = alertaDao;
+    }
+
+    // Salvar alertas
     public Alerta salvar(Alerta alerta) {
-        if(alerta.getId() == null){
-            alerta.setId((long)(alertas.size() + 1));
-        }
-        alertas.add(alerta);
+
+        AlertaEntity entity = toEntity(alerta);
+        alertaDao.salvar(entity);
+        alerta.setId(entity.getId());
+
         return alerta;
     }
-    @Override
+
     public List<Alerta> listaAlarte() {
+
+        List<AlertaEntity> entityList = alertaDao.listaAlerta();
+        List<Alerta> alertas = new ArrayList<>();
+
+        for(AlertaEntity entity: entityList){
+            alertas.add(toDomain(entity));
+        }
+
         return alertas;
+    }
+
+    // Enviar dados do objeto para toEntity
+
+    private AlertaEntity toEntity(Alerta alerta){
+
+        AlertaEntity entity = new AlertaEntity();
+
+        String nivelPerigo = alerta.getNivelPerigo().name();
+
+        entity.setId(alerta.getId());
+        entity.setIdUsuario(alerta.getUsuario().getId());
+        entity.setTitulo(alerta.getTitulo());
+        entity.setDescricao(alerta.getDescricao());
+        entity.setNivelPerigo(nivelPerigo);
+
+        return entity;
+    }
+
+    // Reconstruir o objetos com dados do banco de dados
+
+    private Alerta toDomain(AlertaEntity entity){
+
+        Alerta alerta = new Alerta();
+        Usuario usuario = new Usuario();
+        usuario.setId(entity.getId());
+
+        alerta.setId(entity.getId());
+        alerta.setUsuario(usuario);
+        alerta.setTitulo(entity.getTitulo());
+        alerta.setDescricao(entity.getDescricao());
+        alerta.setNivelPerigo(NivelPerigo.valueOf(entity.getNivelPerigo()));
+
+        return alerta;
     }
 }

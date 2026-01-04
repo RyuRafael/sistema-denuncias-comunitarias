@@ -2,14 +2,23 @@ package com.sistema.denuncias.domain.entities;
 
 public class Localizacao {
 
+    private Long id;
     private String localizacao;
-    private double autitude;
+    private double latitude;
     private double longitude;
     private String endereco;
 
-    public Localizacao(double autitude, double longitude) {
-        this.autitude = autitude;
+    public Localizacao(double latitude, double longitude) {
+        this.latitude = latitude;
         this.longitude = longitude;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
     }
 
     public String getLocalizacao() {
@@ -20,12 +29,12 @@ public class Localizacao {
         this.localizacao = localizacao;
     }
 
-    public double getAutitude() {
-        return autitude;
+    public double getLatitude() {
+        return latitude;
     }
 
-    public void setAutitude(double autitude) {
-        this.autitude = autitude;
+    public void setLatitude(double latitude) {
+        this.latitude = latitude;
     }
 
     public double getLongitude() {

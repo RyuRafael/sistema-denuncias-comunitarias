@@ -21,7 +21,6 @@ public class FazerLoginUseCase {
             throw new RuntimeException("Senha incorreta");
         }
 
-
         return new FazerLoginOutPut(usuario.getId(), usuario.getNome(), usuario.getTipo());
     }
 }

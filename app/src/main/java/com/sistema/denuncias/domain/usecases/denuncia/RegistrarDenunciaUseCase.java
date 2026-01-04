@@ -46,12 +46,12 @@ public class RegistrarDenunciaUseCase {
         Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao, usuario, LocalDateTime.now());
 
         if (input.imagem != null) {
-            Imagem imagem = imagemService.criarImagem(input.imagem);
+            Imagem imagem = imagemService.anexarImagem(input.imagem);
             denuncia.anexarImagem(imagem);
         }
 
         if (input.latitude != null && input.longitude != null) {
-            Localizacao localizacao = localizacaoService.criarLocalizacao(
+            Localizacao localizacao = localizacaoService.anexarLocalizacao(
                     input.latitude, input.longitude
             );
             denuncia.definirLocalizacao(localizacao);

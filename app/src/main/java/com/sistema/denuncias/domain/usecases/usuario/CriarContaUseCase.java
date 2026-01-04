@@ -22,7 +22,7 @@ public class CriarContaUseCase {
         }
 
         // Cria um novo usuário
-        Usuario usuario = new Usuario(input.nome, input.email, input.senha, input.cep, TipoUsuario.CIDADAO, false);
+        Usuario usuario = new Usuario(input.nome, input.email, input.senha, input.cep);
         // Salva usuário
         Usuario salvar = usuarioRepository.salvar(usuario);
 
