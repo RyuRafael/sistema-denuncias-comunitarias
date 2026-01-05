@@ -11,13 +11,25 @@ public class BuscarDenunciaPorIdUseCase {
         this.denunciaRepository = denunciaRepository;
     }
 
-    public DenunciaOutput buscarDenuncia(DenunciaInput input){
-        Denuncia denuncia = denunciaRepository.buscarDenuncia(input.idDenuncia);
+    public DenunciaOutput buscarDenuncia(Long idDenuncia){
+        Denuncia denuncia = denunciaRepository.buscarDenuncia(idDenuncia);
 
         if(denuncia == null){
             throw new RuntimeException("Denúncia não encontrada");
         }
 
-        return new DenunciaOutput(denuncia.getId(), denuncia.getStatus(), denuncia.getDescricao());
+        DenunciaOutput output = new DenunciaOutput(
+
+                denuncia.getTipoOcorrencia(),
+                denuncia.getDescricao(),
+                denuncia.getStatus(),
+                denuncia.getNivelUrgencia(),
+                denuncia.getDataHora(),
+                denuncia.getImagem() != null ? denuncia.getImagem().getArquivo() : null,
+                denuncia.getLocalizacao() != null ? denuncia.getLocalizacao().getLatitude() : null,
+                denuncia.getLocalizacao() != null ? denuncia.getLocalizacao().getLongitude() : null
+        );
+
+        return output;
     }
 }

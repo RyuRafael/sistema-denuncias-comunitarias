@@ -8,7 +8,6 @@ import com.sistema.denuncias.domain.enums.NivelPerigo;
 import com.sistema.denuncias.domain.repository.AlertaRepository;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 public class AlertaRepositoryImpl implements AlertaRepository {

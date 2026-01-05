@@ -1,28 +1,92 @@
 package com.sistema.denuncias.domain.usecases.denuncia;
 
-import com.sistema.denuncias.domain.entities.Denuncia;
+import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
+import com.sistema.denuncias.domain.enums.TipoOcorrencia;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDateTime;
+
+
+/**
+ * DenunciaOutput
+ * Usado por:
+ * - RegistrarDenunciaUseCase (construtor simples)
+ * - BuscarDenunciaPorIdUseCase (construtor completo)
+ */
 
 public class DenunciaOutput {
 
-    // Atributos Registra denúncia
-    public Long denunciaId;
-    public StatusDenuncia status;
-    public String descricao;
+    private Long id;
+    private TipoOcorrencia tipoOcorrencia;
+    private String descricao;
+    private StatusDenuncia status;
+    private NivelUrgencia nivelUrgencia;
+    private LocalDateTime dataHora;
 
-    // Atributos buscar Denuncia
-    List<Denuncia> denuncias = new ArrayList<>();
+    private byte[] imagem;
+    private Double latitude;
+    private Double longitude;
 
-    public DenunciaOutput(Long denunciaId, StatusDenuncia status, String descricao) {
-        this.denunciaId = denunciaId;
+
+    // CONSTRUTOR – REGISTRAR
+    public DenunciaOutput(Long id, StatusDenuncia status, String descricao, LocalDateTime dataHora) {
+        this.id = id;
         this.status = status;
         this.descricao = descricao;
+        this.dataHora = dataHora;
     }
 
-    public DenunciaOutput(List<Denuncia> denuncias) {
-        this.denuncias = denuncias;
+    // CONSTRUTOR – BUSCAR POR ID
+    public DenunciaOutput(
+            TipoOcorrencia tipoOcorrencia, String descricao,
+            StatusDenuncia status, NivelUrgencia nivelUrgencia,
+            LocalDateTime dataHora, byte[] imagem,
+            Double latitude, Double longitude
+    ){
+        this.id = id;
+        this.tipoOcorrencia = tipoOcorrencia;
+        this.descricao = descricao;
+        this.status = status;
+        this.nivelUrgencia = nivelUrgencia;
+        this.dataHora = dataHora;
+        this.imagem = imagem;
+        this.latitude = latitude;
+        this.longitude = longitude;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public TipoOcorrencia getTipoOcorrencia() {
+        return tipoOcorrencia;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public StatusDenuncia getStatus() {
+        return status;
+    }
+
+    public NivelUrgencia getNivelUrgencia() {
+        return nivelUrgencia;
+    }
+
+    public LocalDateTime getDataHora() {
+        return dataHora;
+    }
+
+    public byte[] getImagem() {
+        return imagem;
+    }
+
+    public Double getLatitude() {
+        return latitude;
+    }
+
+    public Double getLongitude() {
+        return longitude;
     }
 }

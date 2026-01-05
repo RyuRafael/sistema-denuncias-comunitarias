@@ -1,43 +1,34 @@
 package com.sistema.denuncias.domain.usecases.admin;
 
-import com.sistema.denuncias.domain.entities.Alerta;
 import com.sistema.denuncias.domain.enums.NivelPerigo;
-import com.sistema.denuncias.domain.enums.StatusDenuncia;
-
-import java.util.ArrayList;
-import java.util.List;
+import java.time.LocalDateTime;
 
 public class AdminOutPut {
-    // Atributos Bloquear Usuário
-    private Long id;
-    private boolean bloqueado;
-    private StatusDenuncia status;
+    private final String titulo;
+    private final String descricao;
+    private final NivelPerigo nivelPerigo;
+    private final LocalDateTime dataHora;
 
-    // Atributos publicar alertas
-    private String titulo;
-    private String descricao;
-    private NivelPerigo nivelPerigo;
-
-    // Atributos Lista Alertas
-    private List<Alerta> alertas = new ArrayList<>();
-    public AdminOutPut(Long id, boolean bloqueado) {
-        this.id = id;
-        this.bloqueado = bloqueado;
-    }
-
-    public AdminOutPut(Long id, StatusDenuncia status) {
-        this.id = id;
-        this.status = status;
-    }
-
-    public AdminOutPut(Long id, String titulo, String descricao, NivelPerigo nivelPerigo) {
-        this.id = id;
+    public AdminOutPut(String titulo, String descricao, NivelPerigo nivelPerigo, LocalDateTime dataHora) {
         this.titulo = titulo;
         this.descricao = descricao;
         this.nivelPerigo = nivelPerigo;
+        this.dataHora = dataHora;
     }
 
-    public AdminOutPut(List<Alerta> alertas) {
-        this.alertas = alertas;
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    public NivelPerigo getNivelPerigo() {
+        return nivelPerigo;
+    }
+
+    public LocalDateTime getDataHora() {
+        return dataHora;
     }
 }

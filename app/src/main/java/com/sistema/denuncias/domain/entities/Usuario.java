@@ -98,6 +98,15 @@ public class Usuario {
         return false;
    }
 
+   // Regra para bloquear usuário
+    public void
+    validarBloqueio(int quantDenunciasFalsas){
+        if(quantDenunciasFalsas > 3){
+            this.bloqueado = true;
+        }
+
+    }
+
     // Verificar se o e-mail e valido
     public Boolean validaEmail(String email) {
         return email != null && email.contains("@");

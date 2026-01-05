@@ -9,8 +9,6 @@
     import com.sistema.denuncias.domain.enums.TipoOcorrencia;
 
     import java.time.LocalDateTime;
-    import java.util.ArrayList;
-    import java.util.List;
 
 
     public class Denuncia {
@@ -145,6 +143,14 @@
                 throw new RuntimeException("Localização inválida");
             }
             this.localizacao = localizacao;
+        }
+
+        // Alterar status da denúncia
+        public void alterarStatus() {
+            if (this.status != StatusDenuncia.PENDENTE) {
+                throw new RuntimeException("Denúncia não pode ser alterada");
+            }
+            this.status = StatusDenuncia.CONCLUIDO;
         }
 
         // Validar Descrição

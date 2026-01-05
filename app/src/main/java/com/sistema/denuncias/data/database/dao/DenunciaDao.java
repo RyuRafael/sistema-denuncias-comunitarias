@@ -1,5 +1,6 @@
 package com.sistema.denuncias.data.database.dao;
 
+import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
 
@@ -7,6 +8,7 @@ import com.sistema.denuncias.data.database.entities.DenunciaEntity;
 
 import java.util.List;
 
+@Dao
 public interface DenunciaDao {
 
     // Salvar nova denúncia
@@ -24,4 +26,7 @@ public interface DenunciaDao {
     // Selecionar todas as denúncias de um usuário
     @Query("SELECT * FROM denuncia WHERE id_usuario = :idUsuario LIMIT 1")
     List<DenunciaEntity> denunciasUsuario(Long idUsuario);
+
+    @Query("SELECT COUNT(*) FROM denuncia WHERE vericidade = 0 AND id_usuario = :idUsuario")
+    int quantidadeDenunciasFalsas(Long idUsuario);
 }

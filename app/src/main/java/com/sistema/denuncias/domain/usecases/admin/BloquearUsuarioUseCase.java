@@ -1,43 +1,40 @@
 package com.sistema.denuncias.domain.usecases.admin;
 
-import com.sistema.denuncias.domain.entities.Denuncia;
+import com.sistema.denuncias.application.auth.AuthSession;
 import com.sistema.denuncias.domain.entities.Usuario;
-import com.sistema.denuncias.domain.enums.TipoUsuario;
 import com.sistema.denuncias.domain.repository.DenunciaRepository;
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class BloquearUsuarioUseCase {
 
     private final UsuarioRepository usuarioRepository;
     private final DenunciaRepository denunciaRepository;
+    private final AuthSession authSession;
 
-    public BloquearUsuarioUseCase(UsuarioRepository usuarioRepository, DenunciaRepository denunciaRepository) {
+    public BloquearUsuarioUseCase(UsuarioRepository usuarioRepository, DenunciaRepository denunciaRepository, AuthSession authSession) {
         this.usuarioRepository = usuarioRepository;
         this.denunciaRepository = denunciaRepository;
+        this.authSession = authSession;
     }
 
+    public void bloquearUsuario(Long idUsuario){
 
-    public AdminOutPut bloquearUsuario(AdminInput input){
-        Usuario usuario = usuarioRepository.buscarPorId(input.idUsuario);
+        if(!authSession.isAutenticado()){
+            throw new RuntimeException("Usuário não autenticado");
+        }
+        if(!authSession.isAdmin()){
+            throw new RuntimeException("Usuário não autorizado");
+        }
+
+        Usuario usuario = usuarioRepository.buscarPorId(idUsuario);
 
         if(usuario == null){
             throw new RuntimeException("Usuário não encontrado");
         }
+        int totalDenunciasFalsas = denunciaRepository.denunciasFalsas(idUsuario);
 
-        int quantidade = 0;
-        for(Denuncia d: denunciaRepository.listarDenunciasUser(input.idUsuario)){
-            if(!d.isVericidade()){
-                quantidade += 1;
-            }
-        }
-        if (quantidade > 3){
-            usuario.setBloqueado(true);
-        }
+        usuario.validarBloqueio(totalDenunciasFalsas);
 
-        return new AdminOutPut(usuario.getId(), usuario.isBloqueado());
-
+        usuarioRepository.salvar(usuario);
     }
 }

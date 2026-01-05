@@ -1,11 +1,8 @@
 package com.sistema.denuncias.data.repository;
 
 import com.sistema.denuncias.data.database.dao.DenunciaDao;
-import com.sistema.denuncias.data.database.dao.ImagemDao;
 import com.sistema.denuncias.data.database.entities.DenunciaEntity;
-import com.sistema.denuncias.data.database.entities.ImagemEntity;
 import com.sistema.denuncias.domain.entities.Denuncia;
-import com.sistema.denuncias.domain.entities.Imagem;
 import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
@@ -54,6 +51,11 @@ public class DenunciaRepositoryImpl implements DenunciaRepository {
         return toDomain(entity);
     }
 
+    // Recupera total de denúncias falsas
+    public int denunciasFalsas(Long idUsuario){
+        int total = denunciaDao.quantidadeDenunciasFalsas(idUsuario);
+        return total;
+    }
     // Implementando o método de listar todas as denúncias
 
     public List<Denuncia> listarDenuncias() {

@@ -2,7 +2,6 @@ package com.sistema.denuncias.domain.usecases.usuario;
 
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
 import com.sistema.denuncias.domain.entities.Usuario;
-import com.sistema.denuncias.domain.enums.TipoUsuario;
 
 public class CriarContaUseCase {
 

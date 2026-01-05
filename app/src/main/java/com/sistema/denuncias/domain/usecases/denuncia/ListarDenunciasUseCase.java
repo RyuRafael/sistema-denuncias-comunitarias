@@ -1,6 +1,9 @@
 package com.sistema.denuncias.domain.usecases.denuncia;
 
+import com.sistema.denuncias.domain.entities.Denuncia;
 import com.sistema.denuncias.domain.repository.DenunciaRepository;
+
+import java.util.List;
 
 public class ListarDenunciasUseCase {
 
@@ -10,7 +13,7 @@ public class ListarDenunciasUseCase {
         this.denunciaRepository = denunciaRepository;
     }
 
-    public DenunciaOutput listarDenuncias(){
-        return new DenunciaOutput(denunciaRepository.listarDenuncias());
+    public List<Denuncia> listarDenuncias(){
+        return denunciaRepository.listarDenuncias();
     }
 }

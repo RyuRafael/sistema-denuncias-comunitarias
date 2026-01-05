@@ -1,6 +1,6 @@
 package com.sistema.denuncias.domain.usecases.denuncia;
 
-
+import com.sistema.denuncias.application.auth.AuthSession;
 import com.sistema.denuncias.domain.entities.Denuncia;
 import com.sistema.denuncias.domain.entities.Imagem;
 import com.sistema.denuncias.domain.entities.Localizacao;
@@ -16,23 +16,30 @@ public class RegistrarDenunciaUseCase {
 
     private final UsuarioRepository usuarioRepository;
     private final DenunciaRepository denunciaRepository;
-
     private final ImagemService imagemService;
     private final LocalizacaoService localizacaoService;
+    private final AuthSession authSession;
 
-    public RegistrarDenunciaUseCase(UsuarioRepository usuarioRepository, DenunciaRepository denunciaRepository, ImagemService imagemService, LocalizacaoService localizacaoService) {
+    public RegistrarDenunciaUseCase(UsuarioRepository usuarioRepository, DenunciaRepository denunciaRepository, ImagemService imagemService, LocalizacaoService localizacaoService, AuthSession authSession) {
         this.usuarioRepository = usuarioRepository;
         this.denunciaRepository = denunciaRepository;
         this.imagemService = imagemService;
         this.localizacaoService = localizacaoService;
+        this.authSession = authSession;
     }
-
 
     public DenunciaOutput execute(DenunciaInput input) {
 
-        // Buscar usuário.
-        Usuario usuario = usuarioRepository.buscarPorId(input.usuarioId);
+        // Verificar se o usuário está logado
+        if(!authSession.isAutenticado()){
+            throw new RuntimeException("Usuário não autenticado");
+        }
 
+        // obter id do usuário logado.
+        Long idUsuario = authSession.getUsuarioId();
+
+        // Buscar usuário.
+        Usuario usuario = usuarioRepository.buscarPorId(idUsuario);
 
         if (usuario == null) {
             throw new RuntimeException("Usuário não encontrado");
@@ -41,6 +48,7 @@ public class RegistrarDenunciaUseCase {
         if (usuario.isBloqueado()) {
             throw new RuntimeException("Usuário bloqueado");
         }
+
 
         // Cria denúncia
         Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao, usuario, LocalDateTime.now());
@@ -59,8 +67,10 @@ public class RegistrarDenunciaUseCase {
 
         Denuncia salva = denunciaRepository.salvar(denuncia);
 
+        DenunciaOutput output = new DenunciaOutput(salva.getId(), salva.getStatus(), salva.getDescricao(), salva.getDataHora());
+
         // Retorno
 
-        return new DenunciaOutput(salva.getId(), salva.getStatus(), salva.getDescricao());
+        return output;
     }
 }
