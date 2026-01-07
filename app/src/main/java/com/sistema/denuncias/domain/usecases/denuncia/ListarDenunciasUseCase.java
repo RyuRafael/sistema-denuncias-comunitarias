@@ -14,6 +14,7 @@ public class ListarDenunciasUseCase {
     }
 
     public List<Denuncia> listarDenuncias(){
+
         return denunciaRepository.listarDenuncias();
     }
 }

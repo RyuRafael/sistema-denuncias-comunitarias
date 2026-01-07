@@ -1,13 +1,12 @@
 package com.sistema.denuncias.data.database.dao;
 
+import androidx.room.Dao;
 import androidx.room.Insert;
 import androidx.room.Query;
-
 import com.sistema.denuncias.data.database.entities.UsuarioEntity;
-import com.sistema.denuncias.domain.entities.Usuario;
-
 import java.util.List;
 
+@Dao
 public interface UsuarioDao {
 
     @Insert()

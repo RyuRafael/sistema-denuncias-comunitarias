@@ -15,6 +15,7 @@ public class UsuarioRepositoryImpl implements UsuarioRepository {
         this.usuarioDao = usuarioDao;
     }
 
+
     // Salvar usuário no banco de dados
     @Override
     public Usuario salvar(Usuario usuario) {

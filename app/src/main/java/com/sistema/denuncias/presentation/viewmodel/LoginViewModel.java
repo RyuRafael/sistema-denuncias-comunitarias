@@ -1,4 +1,47 @@
 package com.sistema.denuncias.presentation.viewmodel;
 
-public class LoginViewModel {
+import androidx.lifecycle.LiveData;
+import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.ViewModel;
+
+import com.sistema.denuncias.domain.usecases.usuario.FazerLoginInput;
+import com.sistema.denuncias.domain.usecases.usuario.FazerLoginOutPut;
+import com.sistema.denuncias.domain.usecases.usuario.FazerLoginUseCase;
+
+public class LoginViewModel extends ViewModel {
+
+    private final FazerLoginUseCase fazerLoginUseCase;
+    private final MutableLiveData<String> erro = new MutableLiveData<>();
+    private final MutableLiveData<FazerLoginOutPut> sucesso = new MutableLiveData<>();
+
+    public LoginViewModel(FazerLoginUseCase fazerLoginUseCase) {
+        this.fazerLoginUseCase = fazerLoginUseCase;
+    }
+
+    public LiveData<String> getErro(){
+        return erro;
+    }
+
+    public LiveData<FazerLoginOutPut> getSucesso(){
+        return sucesso;
+    }
+
+    public void login(String email, String senha){
+
+        if(email == null || email.isEmpty()){
+            erro.setValue("E-mail obrigatório");
+            return;
+        }
+        if(senha == null || senha.isEmpty()){
+            erro.setValue("Senha obrigatória");
+        }
+
+        try {
+            FazerLoginInput input = new FazerLoginInput(email, senha);
+            FazerLoginOutPut outPut = fazerLoginUseCase.autenticar(input);
+            sucesso.setValue(outPut);
+        }catch (RuntimeException e){
+            erro.setValue(e.getMessage());
+        }
+    }
 }

@@ -1,4 +1,62 @@
 package com.sistema.denuncias.presentation.ui;
 
-public class HomeActivity {
+
+import android.os.Bundle;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.sistema.denuncias.R;
+import com.sistema.denuncias.data.database.AppDatabase;
+import com.sistema.denuncias.data.database.dao.DenunciaDao;
+import com.sistema.denuncias.data.repository.DenunciaRepositoryImpl;
+import com.sistema.denuncias.domain.repository.DenunciaRepository;
+import com.sistema.denuncias.domain.usecases.denuncia.ListarDenunciasUseCase;
+import com.sistema.denuncias.presentation.ui.adapter.DenunciaAdapter;
+import com.sistema.denuncias.presentation.viewmodel.HomeViewModel;
+import com.sistema.denuncias.presentation.viewmodelfactory.HomeViewModelFactory;
+
+
+public class HomeActivity extends AppCompatActivity {
+
+
+    private HomeViewModel homeViewModel;
+    private DenunciaAdapter adapter;
+    private RecyclerView rvList;
+
+    protected void onCreate(Bundle salvarEstadoInstancia){
+        super.onCreate(salvarEstadoInstancia);
+        setContentView(R.layout.activity_home);
+
+
+        rvList = findViewById(R.id.rvList); // o R.id.rvList está destacado de vermelho
+
+        adapter = new DenunciaAdapter();
+        rvList.setLayoutManager(new LinearLayoutManager(this));
+        rvList.setAdapter(adapter);
+
+        AppDatabase db = AppDatabase.getInstance(this);
+        DenunciaDao denunciaDao = db.denunciaDao();
+        DenunciaRepository denunciaRepository = new DenunciaRepositoryImpl(denunciaDao);
+        ListarDenunciasUseCase listarDenunciasUseCase = new ListarDenunciasUseCase(denunciaRepository);
+        HomeViewModelFactory factory = new HomeViewModelFactory(listarDenunciasUseCase);
+        homeViewModel = new ViewModelProvider(this, factory).get(HomeViewModel.class);
+
+        obcervadores();
+        homeViewModel.carregarDenuncias();
+    }
+
+    public void obcervadores(){
+        homeViewModel.getDenuncias().observe(this, denuncias -> {
+            adapter.setDenuncia(denuncias);
+        });
+
+        homeViewModel.getErro().observe(this, mensagem ->{
+            if(mensagem != null){
+                Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
 }

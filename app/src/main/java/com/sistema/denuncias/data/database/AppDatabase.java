@@ -1,9 +1,10 @@
 package com.sistema.denuncias.data.database;
 
-import androidx.room.BuiltInTypeConverters;
+import android.content.Context;
+
 import androidx.room.Database;
+import androidx.room.Room;
 import androidx.room.RoomDatabase;
-import androidx.room.TypeConverters;
 
 
 import com.sistema.denuncias.data.database.dao.AlertaDao;
@@ -29,7 +30,10 @@ import com.sistema.denuncias.data.database.entities.UsuarioEntity;
         version = 1
 )
 
+
 public abstract class AppDatabase extends RoomDatabase {
+
+    private static AppDatabase INSTANCE;
 
     public abstract UsuarioDao usuarioDao();
     public abstract DenunciaDao denunciaDao();
@@ -37,4 +41,14 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract ImagemDao imagemDao();
     public abstract LocalizacaoDao localizacaoDao();
 
+    public static AppDatabase getInstance(Context context) {
+        if (INSTANCE == null) {
+            INSTANCE = Room.databaseBuilder(
+                    context.getApplicationContext(),
+                    AppDatabase.class,
+                    "sistema_denuncias.db"
+            ).allowMainThreadQueries().build();
+        }
+        return INSTANCE;
+    }
 }
