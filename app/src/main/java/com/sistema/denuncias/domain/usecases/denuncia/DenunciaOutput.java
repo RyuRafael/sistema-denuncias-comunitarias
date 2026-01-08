@@ -1,10 +1,16 @@
 package com.sistema.denuncias.domain.usecases.denuncia;
 
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
+
 import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
-
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+
 
 
 /**
@@ -43,7 +49,6 @@ public class DenunciaOutput {
             LocalDateTime dataHora, byte[] imagem,
             Double latitude, Double longitude
     ){
-        this.id = id;
         this.tipoOcorrencia = tipoOcorrencia;
         this.descricao = descricao;
         this.status = status;
@@ -74,8 +79,11 @@ public class DenunciaOutput {
         return nivelUrgencia;
     }
 
-    public LocalDateTime getDataHora() {
-        return dataHora;
+
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public String getDataFormatada(){
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        return dataHora.format(formatter);
     }
 
     public byte[] getImagem() {

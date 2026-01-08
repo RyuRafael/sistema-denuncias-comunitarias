@@ -25,15 +25,17 @@ public class LoginActivity extends AppCompatActivity {
 
     private LoginViewModel loginViewModel;
 
+    // Variáveis que recebe os detalhes do login
     private EditText edtEmail;
     private EditText edtSenha;
-    private Button btnLogin;
+    private Button btnLogin; // Botão de click login
 
     @Override
     protected void onCreate(Bundle salvarEstadoInstancia) {
         super.onCreate(salvarEstadoInstancia);
-        setContentView(R.layout.activity_login);
+        setContentView(R.layout.activity_login); // Definir o Layout da tela(arquivo xml em res.layout)
 
+        // Conecta e recupera dados que o usuário digitou pela Ui
         edtEmail = findViewById(R.id.edtEmail);
         edtSenha = findViewById(R.id.edtSenha);
         btnLogin = findViewById(R.id.btnLogin);
@@ -63,8 +65,8 @@ public class LoginActivity extends AppCompatActivity {
 
     private void configurarClique() {
         btnLogin.setOnClickListener(v -> {
-            String email = edtEmail.getText().toString();
-            String senha = edtSenha.getText().toString();
+            String email = edtEmail.getText().toString().trim();
+            String senha = edtSenha.getText().toString().trim();
             loginViewModel.login(email, senha);
         });
     }

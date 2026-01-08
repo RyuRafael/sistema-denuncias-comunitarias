@@ -11,11 +11,23 @@ import com.sistema.denuncias.domain.entities.Denuncia;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DenunciaAdapter extends RecyclerView.Adapter<DenunciaAdapter.ViewHolder> {
+public class DenunciaAdapter
+        extends RecyclerView.Adapter<DenunciaAdapter.ViewHolder> {
 
     private List<Denuncia> denuncias = new ArrayList<>();
 
+    // Interface de clique
+    public interface OnDenunciaClickListener {
+        void onClick(Long idDenuncia);
+    }
 
+    private final OnDenunciaClickListener listener;
+
+    public DenunciaAdapter(OnDenunciaClickListener listener) {
+        this.listener = listener;
+    }
+
+    // Recebe a lista atualizada de denúncias do viewModel
     public void setDenuncia(List<Denuncia> denuncia) {
         this.denuncias = denuncia;
         notifyDataSetChanged();
@@ -23,19 +35,31 @@ public class DenunciaAdapter extends RecyclerView.Adapter<DenunciaAdapter.ViewHo
 
     @NonNull
     @Override
-    public DenunciaAdapter.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_denuncia, parent, false);
+    public ViewHolder onCreateViewHolder(
+            @NonNull ViewGroup parent, int viewType) {
+
+        View view = LayoutInflater.from(parent.getContext())
+                .inflate(R.layout.item_denuncia, parent, false);
 
         return new ViewHolder(view);
     }
 
     @Override
-    public void onBindViewHolder(@NonNull DenunciaAdapter.ViewHolder holder, int position) {
+    public void onBindViewHolder(
+            @NonNull ViewHolder holder, int position) {
+
         Denuncia denuncia = denuncias.get(position);
 
         holder.txtTipo.setText(denuncia.getTipoOcorrencia().name());
+        holder.txtDescricao.setText(denuncia.getDescricao());
+        holder.txtStatus.setText(denuncia.getStatus().name());
+
+        holder.itemView.setOnClickListener(v ->
+                listener.onClick(denuncia.getId())
+        );
     }
 
+    // Diz quantos itens tem na lista
     @Override
     public int getItemCount() {
         return denuncias.size();
@@ -43,13 +67,10 @@ public class DenunciaAdapter extends RecyclerView.Adapter<DenunciaAdapter.ViewHo
 
     static class ViewHolder extends RecyclerView.ViewHolder {
 
-        TextView txtTipo;
-        TextView txtDescricao;
-        TextView txtStatus;
+        TextView txtTipo, txtDescricao, txtStatus;
 
-        public  ViewHolder(@NonNull View itemView){
+        ViewHolder(@NonNull View itemView) {
             super(itemView);
-
             txtTipo = itemView.findViewById(R.id.txtTipo);
             txtDescricao = itemView.findViewById(R.id.txtDescricao);
             txtStatus = itemView.findViewById(R.id.txtStatus);

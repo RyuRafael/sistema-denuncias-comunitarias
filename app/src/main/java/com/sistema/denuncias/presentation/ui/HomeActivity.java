@@ -1,6 +1,7 @@
 package com.sistema.denuncias.presentation.ui;
 
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -19,6 +20,7 @@ import com.sistema.denuncias.presentation.viewmodel.HomeViewModel;
 import com.sistema.denuncias.presentation.viewmodelfactory.HomeViewModelFactory;
 
 
+
 public class HomeActivity extends AppCompatActivity {
 
 
@@ -26,14 +28,19 @@ public class HomeActivity extends AppCompatActivity {
     private DenunciaAdapter adapter;
     private RecyclerView rvList;
 
+
     protected void onCreate(Bundle salvarEstadoInstancia){
         super.onCreate(salvarEstadoInstancia);
         setContentView(R.layout.activity_home);
 
+        rvList = findViewById(R.id.rvList);
 
-        rvList = findViewById(R.id.rvList); // o R.id.rvList está destacado de vermelho
+        adapter = new DenunciaAdapter(idDenuncia -> {
+            Intent intent = new Intent(this, DetalheDenunciaActivity.class);
+            intent.putExtra("idDenuncia", idDenuncia);
+            startActivity(intent);
+        });
 
-        adapter = new DenunciaAdapter();
         rvList.setLayoutManager(new LinearLayoutManager(this));
         rvList.setAdapter(adapter);
 
