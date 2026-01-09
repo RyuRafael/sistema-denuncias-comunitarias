@@ -23,7 +23,6 @@ import com.sistema.denuncias.presentation.viewmodelfactory.HomeViewModelFactory;
 
 public class HomeActivity extends AppCompatActivity {
 
-
     private HomeViewModel homeViewModel;
     private DenunciaAdapter adapter;
     private RecyclerView rvList;
@@ -44,6 +43,7 @@ public class HomeActivity extends AppCompatActivity {
         rvList.setLayoutManager(new LinearLayoutManager(this));
         rvList.setAdapter(adapter);
 
+        // Instâncias necessaria para conseguir instanciar o viewModel
         AppDatabase db = AppDatabase.getInstance(this);
         DenunciaDao denunciaDao = db.denunciaDao();
         DenunciaRepository denunciaRepository = new DenunciaRepositoryImpl(denunciaDao);

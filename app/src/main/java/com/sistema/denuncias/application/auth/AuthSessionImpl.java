@@ -2,7 +2,7 @@ package com.sistema.denuncias.application.auth;
 
 import com.sistema.denuncias.domain.enums.TipoUsuario;
 
-public class AuthSessionImpl implements AuthSession{
+public class AuthSessionImpl implements AuthSession {
 
     private Long idUsuario;
     private TipoUsuario tipoUsuario;

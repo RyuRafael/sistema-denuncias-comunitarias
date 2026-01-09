@@ -40,6 +40,8 @@ public class LoginActivity extends AppCompatActivity {
         edtSenha = findViewById(R.id.edtSenha);
         btnLogin = findViewById(R.id.btnLogin);
 
+        // Instâncias necessaria para conseguir instanciar o viewModel
+
         AuthSession authSession = new AuthSessionImpl();
 
         AppDatabase db = AppDatabase.getInstance(this);
@@ -63,20 +65,12 @@ public class LoginActivity extends AppCompatActivity {
         configurarClique();
     }
 
-    private void configurarClique() {
-        btnLogin.setOnClickListener(v -> {
-            String email = edtEmail.getText().toString().trim();
-            String senha = edtSenha.getText().toString().trim();
-            loginViewModel.login(email, senha);
-        });
-    }
-
+    // Observa o ViewModel, se der sucesso mostra mensagem, erro avisa o usuário
     private void configurarObservadores() {
-
 
         loginViewModel.getErro().observe(this, mensagem -> {
             if (mensagem != null) {
-                Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, "Login realizado com sucesso!", Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -87,6 +81,16 @@ public class LoginActivity extends AppCompatActivity {
         });
     }
 
+    // Configurar botão para fazer login
+    private void configurarClique() {
+        btnLogin.setOnClickListener(v -> {
+            String email = edtEmail.getText().toString().trim();
+            String senha = edtSenha.getText().toString().trim();
+            loginViewModel.login(email, senha);
+        });
+    }
+
+    // Após o login, direciona para tela home
     private void navegarParaHome(FazerLoginOutPut output) {
         Intent intent;
 
