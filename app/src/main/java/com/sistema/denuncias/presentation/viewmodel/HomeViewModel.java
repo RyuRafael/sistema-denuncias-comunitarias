@@ -28,7 +28,7 @@ public class HomeViewModel extends ViewModel {
     }
     public void carregarDenuncias(){
         try {
-            List<Denuncia> list = listarDenunciasUseCase.listarDenuncias();
+            List<Denuncia> list = listarDenunciasUseCase.listarDenuncias(); // lista denúncias
             denuncias.setValue(list);
         }catch (RuntimeException e){
             erro.setValue(e.getMessage());

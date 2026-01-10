@@ -43,7 +43,7 @@ public class LoginViewModel extends ViewModel {
 
         try {
             FazerLoginInput input = new FazerLoginInput(email, senha);
-            FazerLoginOutPut outPut = fazerLoginUseCase.autenticar(input);
+            FazerLoginOutPut outPut = fazerLoginUseCase.autenticar(input); // Faz login
             sucesso.setValue(outPut);
         }catch (RuntimeException e){
             erro.setValue(e.getMessage());

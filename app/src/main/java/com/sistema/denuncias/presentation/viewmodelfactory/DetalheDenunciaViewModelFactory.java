@@ -15,7 +15,7 @@ public class DetalheDenunciaViewModelFactory implements ViewModelProvider.Factor
     }
 
     public <T extends ViewModel> T create(Class<T> modelClass){
-        if(modelClass.isAssignableFrom(DetalheDenunciaViewModelFactory.class)){
+        if(modelClass.isAssignableFrom(DetalheDenunciaViewModel.class)){
             return (T) new DetalheDenunciaViewModel(buscarDenunciaPorIdUseCase);
         }
         throw new IllegalArgumentException("ViewModel desconhecido");

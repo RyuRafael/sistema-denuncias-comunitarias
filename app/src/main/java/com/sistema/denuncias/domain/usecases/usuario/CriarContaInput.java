@@ -6,4 +6,7 @@ public class CriarContaInput {
     public String email;
     public String senha;
     public String cep;
+
+    public CriarContaInput(String nome, String email, String senha, String cep) {
+    }
 }
