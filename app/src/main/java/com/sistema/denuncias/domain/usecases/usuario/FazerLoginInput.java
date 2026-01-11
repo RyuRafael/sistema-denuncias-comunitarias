@@ -5,5 +5,7 @@ public class FazerLoginInput {
     public String senha;
 
     public FazerLoginInput(String email, String senha) {
+        this.email = email;
+        this.senha = senha;
     }
 }

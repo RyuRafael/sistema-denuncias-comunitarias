@@ -8,5 +8,9 @@ public class CriarContaInput {
     public String cep;
 
     public CriarContaInput(String nome, String email, String senha, String cep) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.cep = cep;
     }
 }

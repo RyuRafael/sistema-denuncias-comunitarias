@@ -95,7 +95,7 @@ public class LoginActivity extends AppCompatActivity {
         Intent intent;
 
         if (output.getTipoUsuario().name().equals("ADMIN")) {
-            intent = new Intent(this, AdminDenunciasActivity.class);
+            intent = new Intent(this, AdminAlterarDenunciaActivity.class);
         } else {
             intent = new Intent(this, HomeActivity.class);
         }

@@ -9,4 +9,8 @@ public class AdminInput {
     public String tituloAlerta;
     public String descricaoAlerta;
     public NivelPerigo nivelPerigo;
+
+    public AdminInput(Long id) {
+        this.idDenuncia = id;
+    }
 }

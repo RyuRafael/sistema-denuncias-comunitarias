@@ -39,6 +39,7 @@ public class LoginViewModel extends ViewModel {
         }
         if(senha == null || senha.isEmpty()){
             erro.setValue("Senha obrigatória");
+            return;
         }
 
         try {
