@@ -1,5 +1,8 @@
     package com.sistema.denuncias.presentation.viewmodel;
 
+    import android.os.Build;
+
+    import androidx.annotation.RequiresApi;
     import androidx.lifecycle.LiveData;
     import androidx.lifecycle.MutableLiveData;
     import androidx.lifecycle.ViewModel;
@@ -37,6 +40,7 @@
         }
 
         // Função utilizada pelo activity para obter dados da tela
+        @RequiresApi(api = Build.VERSION_CODES.O)
         public void registrar(TipoOcorrencia tipoOcorrencia,
                               NivelUrgencia nivelUrgencia,
                               String descricao,

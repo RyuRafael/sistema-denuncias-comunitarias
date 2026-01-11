@@ -1,15 +1,20 @@
 package com.sistema.denuncias.data.repository;
 
 import com.sistema.denuncias.data.database.dao.UsuarioDao;
+import com.sistema.denuncias.data.database.entities.DenunciaEntity;
 import com.sistema.denuncias.data.database.entities.UsuarioEntity;
 import com.sistema.denuncias.domain.entities.Usuario;
 import com.sistema.denuncias.domain.enums.TipoUsuario;
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
 
 public class UsuarioRepositoryImpl implements UsuarioRepository {
 
-   private final UsuarioDao usuarioDao;
+    private final UsuarioDao usuarioDao;
 
     public UsuarioRepositoryImpl(UsuarioDao usuarioDao) {
         this.usuarioDao = usuarioDao;
@@ -51,6 +56,17 @@ public class UsuarioRepositoryImpl implements UsuarioRepository {
       return toDomain(entity);
     }
 
+    // Listar todos os usuários cadastrados
+    public List<Usuario> listaTodosUsuarios() {
+        List<UsuarioEntity> entityList = usuarioDao.listarTodos();
+        List<Usuario> usuarios = new ArrayList<>();
+
+        for(UsuarioEntity lista: entityList){
+            usuarios.add(toDomain(lista));
+        }
+        return usuarios;
+    }
+
     // Enviar dados do usuário para toEntity
     private UsuarioEntity toEntity(Usuario usuario){
         UsuarioEntity entity = new UsuarioEntity();
@@ -77,7 +93,6 @@ public class UsuarioRepositoryImpl implements UsuarioRepository {
                 entity.isBloqueado()
         );
         usuario.setTipo(TipoUsuario.valueOf(entity.getTipoUsuario()));
-
 
         return usuario;
     }
