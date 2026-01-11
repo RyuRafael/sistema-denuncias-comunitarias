@@ -29,9 +29,10 @@ public class DenunciaAdapter
 
     // Recebe a lista atualizada de denúncias do viewModel
     public void setDenuncia(List<Denuncia> denuncia) {
-        this.denuncias = denuncia;
+        this.denuncias = denuncia != null ? denuncia : new ArrayList<>();
         notifyDataSetChanged();
     }
+
 
     @NonNull
     @Override

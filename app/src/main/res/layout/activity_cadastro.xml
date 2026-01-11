@@ -38,7 +38,7 @@
 
         <!-- Senha -->
         <EditText
-            android:id="@+id/Senha"
+            android:id="@+id/txtSenha"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:hint="Senha"

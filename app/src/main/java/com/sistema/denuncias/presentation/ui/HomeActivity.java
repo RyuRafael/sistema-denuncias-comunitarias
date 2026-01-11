@@ -9,6 +9,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.sistema.denuncias.R;
 import com.sistema.denuncias.data.database.AppDatabase;
 import com.sistema.denuncias.data.database.dao.DenunciaDao;
@@ -19,13 +21,12 @@ import com.sistema.denuncias.presentation.ui.adapter.DenunciaAdapter;
 import com.sistema.denuncias.presentation.viewmodel.HomeViewModel;
 import com.sistema.denuncias.presentation.viewmodelfactory.HomeViewModelFactory;
 
-
-
 public class HomeActivity extends AppCompatActivity {
 
     private HomeViewModel homeViewModel;
     private DenunciaAdapter adapter;
     private RecyclerView rvList;
+    private FloatingActionButton fabNovaDenuncia;
 
 
     protected void onCreate(Bundle salvarEstadoInstancia){
@@ -33,6 +34,7 @@ public class HomeActivity extends AppCompatActivity {
         setContentView(R.layout.activity_home);
 
         rvList = findViewById(R.id.rvList);
+        fabNovaDenuncia = findViewById(R.id.fabNovaDenuncia);
 
         adapter = new DenunciaAdapter(idDenuncia -> {
             Intent intent = new Intent(this, DetalheDenunciaActivity.class);
@@ -51,11 +53,13 @@ public class HomeActivity extends AppCompatActivity {
         HomeViewModelFactory factory = new HomeViewModelFactory(listarDenunciasUseCase);
         homeViewModel = new ViewModelProvider(this, factory).get(HomeViewModel.class);
 
-        obcervadores();
+        configurarObservadores();
+        configurarClique();
+
         homeViewModel.carregarDenuncias();
     }
 
-    public void obcervadores(){
+    public void configurarObservadores(){
         homeViewModel.getDenuncias().observe(this, denuncias -> {
             adapter.setDenuncia(denuncias);
         });
@@ -64,6 +68,14 @@ public class HomeActivity extends AppCompatActivity {
             if(mensagem != null){
                 Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
             }
+        });
+    }
+
+    private void configurarClique() {
+        fabNovaDenuncia.setOnClickListener(v -> {
+            startActivity(
+                    new Intent(this, RegistrarDenunciaActivity.class)
+            );
         });
     }
 }

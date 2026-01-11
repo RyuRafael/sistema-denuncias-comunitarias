@@ -12,6 +12,7 @@ import androidx.lifecycle.ViewModelProvider;
 import com.sistema.denuncias.R;
 import com.sistema.denuncias.application.auth.AuthSession;
 import com.sistema.denuncias.application.auth.AuthSessionImpl;
+import com.sistema.denuncias.application.injector.AuthInjector;
 import com.sistema.denuncias.data.database.AppDatabase;
 import com.sistema.denuncias.data.database.dao.UsuarioDao;
 import com.sistema.denuncias.data.repository.UsuarioRepositoryImpl;
@@ -28,7 +29,8 @@ public class LoginActivity extends AppCompatActivity {
     // Variáveis que recebe os detalhes do login
     private EditText edtEmail;
     private EditText edtSenha;
-    private Button btnLogin; // Botão de click login
+    private Button btnLogin,btnCadastrar; // Botão de login/cadastro
+
 
     @Override
     protected void onCreate(Bundle salvarEstadoInstancia) {
@@ -39,13 +41,14 @@ public class LoginActivity extends AppCompatActivity {
         edtEmail = findViewById(R.id.edtEmail);
         edtSenha = findViewById(R.id.edtSenha);
         btnLogin = findViewById(R.id.btnLogin);
+        btnCadastrar = findViewById(R.id.btnCadastrar);
 
         // Instâncias necessaria para conseguir instanciar o viewModel
 
-        AuthSession authSession = new AuthSessionImpl();
+        AuthSession authSession =
+                AuthInjector.provideAuthSession();
 
         AppDatabase db = AppDatabase.getInstance(this);
-
         UsuarioDao usuarioDao = db.usuarioDao();
 
         UsuarioRepository usuarioRepository =
@@ -70,7 +73,7 @@ public class LoginActivity extends AppCompatActivity {
 
         loginViewModel.getErro().observe(this, mensagem -> {
             if (mensagem != null) {
-                Toast.makeText(this, "Login realizado com sucesso!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, mensagem, Toast.LENGTH_SHORT).show();
             }
         });
 
@@ -88,19 +91,17 @@ public class LoginActivity extends AppCompatActivity {
             String senha = edtSenha.getText().toString().trim();
             loginViewModel.login(email, senha);
         });
+
+        btnCadastrar.setOnClickListener(v -> {
+            startActivity(
+                    new Intent(this, CadastroActivity.class)
+            );
+        });
     }
 
     // Após o login, direciona para tela home
     private void navegarParaHome(FazerLoginOutPut output) {
-        Intent intent;
-
-        if (output.getTipoUsuario().name().equals("ADMIN")) {
-            intent = new Intent(this, AdminAlterarDenunciaActivity.class);
-        } else {
-            intent = new Intent(this, HomeActivity.class);
-        }
-
-        startActivity(intent);
+        startActivity(new Intent(this, HomeActivity.class));
         finish();
     }
 }

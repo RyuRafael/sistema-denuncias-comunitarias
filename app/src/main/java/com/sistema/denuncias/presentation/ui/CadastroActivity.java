@@ -3,6 +3,7 @@ package com.sistema.denuncias.presentation.ui;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -18,10 +19,11 @@ public class CadastroActivity extends AppCompatActivity {
 
     private CadastroViewModel viewModel;
 
-    private TextView txtNome;
-    private TextView txtEmail;
-    private TextView txtSenha;
-    private TextView txtCep;
+    private EditText txtNome;
+    private EditText txtEmail;
+    private EditText txtSenha;
+    private EditText txtCep;
+
     private Button btnCadastro;
 
     protected void onCreate(Bundle savedInstanceState){
@@ -30,7 +32,7 @@ public class CadastroActivity extends AppCompatActivity {
 
         txtNome = findViewById(R.id.txtNome);
         txtEmail = findViewById(R.id.txtEmail);
-        txtSenha = findViewById(R.id.Senha);
+        txtSenha = findViewById(R.id.txtSenha);
         txtCep = findViewById(R.id.txtCep);
         btnCadastro = findViewById(R.id.btnCadastro);
 
