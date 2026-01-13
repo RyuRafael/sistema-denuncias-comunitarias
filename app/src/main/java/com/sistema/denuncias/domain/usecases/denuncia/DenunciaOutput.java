@@ -27,7 +27,7 @@ public class DenunciaOutput {
     private String descricao;
     private StatusDenuncia status;
     private NivelUrgencia nivelUrgencia;
-    private LocalDateTime dataHora;
+    private String dataHora;
 
     private byte[] imagem;
     private Double latitude;
@@ -35,7 +35,7 @@ public class DenunciaOutput {
 
 
     // CONSTRUTOR – REGISTRAR
-    public DenunciaOutput(Long id, StatusDenuncia status, String descricao, LocalDateTime dataHora) {
+    public DenunciaOutput(Long id, StatusDenuncia status, String descricao, String dataHora) {
         this.id = id;
         this.status = status;
         this.descricao = descricao;
@@ -46,7 +46,7 @@ public class DenunciaOutput {
     public DenunciaOutput(
             TipoOcorrencia tipoOcorrencia, String descricao,
             StatusDenuncia status, NivelUrgencia nivelUrgencia,
-            LocalDateTime dataHora, byte[] imagem,
+            String dataHora, byte[] imagem,
             Double latitude, Double longitude
     ){
         this.tipoOcorrencia = tipoOcorrencia;
@@ -79,11 +79,8 @@ public class DenunciaOutput {
         return nivelUrgencia;
     }
 
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    public String getDataFormatada(){
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-        return dataHora.format(formatter);
+    public String getDataHora() {
+        return dataHora;
     }
 
     public byte[] getImagem() {

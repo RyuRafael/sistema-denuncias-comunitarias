@@ -20,7 +20,8 @@ public final class CadastroInjector {
         UsuarioDao usuarioDao = db.usuarioDao();
         UsuarioRepository usuarioRepository = new UsuarioRepositoryImpl(usuarioDao);
         CriarContaUseCase useCase = new CriarContaUseCase(usuarioRepository);
+        CadastroViewModelFactory factory = new CadastroViewModelFactory(useCase);
 
-        return new CadastroViewModelFactory(useCase);
+        return factory;
     }
 }

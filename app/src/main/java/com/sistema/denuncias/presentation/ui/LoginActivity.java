@@ -10,17 +10,10 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.sistema.denuncias.R;
-import com.sistema.denuncias.application.auth.AuthSession;
-import com.sistema.denuncias.application.auth.AuthSessionImpl;
-import com.sistema.denuncias.application.injector.AuthInjector;
-import com.sistema.denuncias.data.database.AppDatabase;
-import com.sistema.denuncias.data.database.dao.UsuarioDao;
-import com.sistema.denuncias.data.repository.UsuarioRepositoryImpl;
-import com.sistema.denuncias.domain.repository.UsuarioRepository;
+import com.sistema.denuncias.application.injector.LoginInjector;
 import com.sistema.denuncias.domain.usecases.usuario.FazerLoginOutPut;
-import com.sistema.denuncias.domain.usecases.usuario.FazerLoginUseCase;
 import com.sistema.denuncias.presentation.viewmodel.LoginViewModel;
-import com.sistema.denuncias.presentation.viewmodelfactory.LoginViewModelFactory;
+
 
 public class LoginActivity extends AppCompatActivity {
 
@@ -43,25 +36,8 @@ public class LoginActivity extends AppCompatActivity {
         btnLogin = findViewById(R.id.btnLogin);
         btnCadastrar = findViewById(R.id.btnCadastrar);
 
-        // Instâncias necessaria para conseguir instanciar o viewModel
-
-        AuthSession authSession =
-                AuthInjector.provideAuthSession();
-
-        AppDatabase db = AppDatabase.getInstance(this);
-        UsuarioDao usuarioDao = db.usuarioDao();
-
-        UsuarioRepository usuarioRepository =
-                new UsuarioRepositoryImpl(usuarioDao);
-
-        FazerLoginUseCase fazerLoginUseCase =
-                new FazerLoginUseCase(usuarioRepository, authSession);
-
-        LoginViewModelFactory factory =
-                new LoginViewModelFactory(fazerLoginUseCase);
-
         loginViewModel =
-                new ViewModelProvider(this, factory)
+                new ViewModelProvider(this, LoginInjector.providerLoginVMF(this))
                         .get(LoginViewModel.class);
 
         configurarObservadores();

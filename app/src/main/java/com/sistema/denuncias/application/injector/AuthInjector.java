@@ -10,6 +10,7 @@ public class AuthInjector {
 
     private AuthInjector() {}
 
+    // Verifica se o usuário já foi autenticado
     public static AuthSession provideAuthSession() {
         if (authSession == null) {
             authSession = new AuthSessionImpl();

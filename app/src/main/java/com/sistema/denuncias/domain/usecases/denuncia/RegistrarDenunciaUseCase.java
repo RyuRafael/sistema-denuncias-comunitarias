@@ -51,7 +51,7 @@ public class RegistrarDenunciaUseCase {
 
 
         // Cria denúncia
-        Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao, usuario, LocalDateTime.now());
+        Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao, usuario);
 
         if (input.imagem != null) {
             Imagem imagem = imagemService.anexarImagem(input.imagem);

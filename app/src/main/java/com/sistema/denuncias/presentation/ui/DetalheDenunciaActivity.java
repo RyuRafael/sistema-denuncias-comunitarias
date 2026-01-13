@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -16,12 +15,9 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.sistema.denuncias.R;
-import com.sistema.denuncias.data.database.AppDatabase;
-import com.sistema.denuncias.data.repository.DenunciaRepositoryImpl;
-import com.sistema.denuncias.domain.repository.DenunciaRepository;
-import com.sistema.denuncias.domain.usecases.denuncia.BuscarDenunciaPorIdUseCase;
+import com.sistema.denuncias.application.injector.DetalheDenunciaInjector;
 import com.sistema.denuncias.presentation.viewmodel.DetalheDenunciaViewModel;
-import com.sistema.denuncias.presentation.viewmodelfactory.DetalheDenunciaViewModelFactory;
+
 
 // Classe responsavel por mostra os detalhes completos da denúncia
 public class DetalheDenunciaActivity extends AppCompatActivity {
@@ -56,15 +52,7 @@ public class DetalheDenunciaActivity extends AppCompatActivity {
         imgDenuncia = findViewById(R.id.imgDenuncia);
         btnMapa = findViewById(R.id.btnMapa);
 
-
-        // Instâncias necessaria para conseguir instanciar o viewModel
-        AppDatabase db = AppDatabase.getInstance(this); // Instancia do banco de dados
-        DenunciaRepository repository = new DenunciaRepositoryImpl(db.denunciaDao());
-        BuscarDenunciaPorIdUseCase useCase = new BuscarDenunciaPorIdUseCase(repository);
-        viewModel = new ViewModelProvider(
-                this,
-                new DetalheDenunciaViewModelFactory(useCase)
-        ).get(DetalheDenunciaViewModel.class);
+        viewModel = new ViewModelProvider(this, DetalheDenunciaInjector.providerDetalheDenunciaVMF(this)).get(DetalheDenunciaViewModel.class);
 
         // Chamar observador de dados
         configurarObservadores();
@@ -83,10 +71,7 @@ public class DetalheDenunciaActivity extends AppCompatActivity {
             txtDescricao.setText(denuncia.getDescricao());
             txtStatus.setText(denuncia.getStatus().name());
             txtUrgencia.setText(denuncia.getNivelUrgencia().name());
-
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                txtData.setText(denuncia.getDataFormatada());
-            }
+            txtData.setText(denuncia.getDataHora());
 
             // Recuperar imagem
             byte[] imagem = denuncia.getImagem();

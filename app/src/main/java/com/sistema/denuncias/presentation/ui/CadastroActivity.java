@@ -36,12 +36,7 @@ public class CadastroActivity extends AppCompatActivity {
         txtCep = findViewById(R.id.txtCep);
         btnCadastro = findViewById(R.id.btnCadastro);
 
-        // Criamos a Factory através  Injector
-        CadastroViewModelFactory factory = CadastroInjector.providerCadastroVMF(this);
-
-        // Passamos a factory para o ViewModelProvider
-        viewModel = new ViewModelProvider(this, factory).get(CadastroViewModel.class);
-
+        viewModel = new ViewModelProvider(this, CadastroInjector.providerCadastroVMF(this)).get(CadastroViewModel.class);
 
         configurarObservador();
         configurarClique();

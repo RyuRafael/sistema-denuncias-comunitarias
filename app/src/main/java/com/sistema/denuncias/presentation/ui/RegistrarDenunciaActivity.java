@@ -5,11 +5,14 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
 import android.util.Log;
+import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
 import android.widget.TextView;
@@ -50,21 +53,10 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
     private static final int REQ_GALERIA = 2002; // vaiável de controle de permição da galeria
 
 
+    @RequiresPermission(Manifest.permission.ACCESS_COARSE_LOCATION)
     protected void  onCreate(Bundle savedInstanceState){
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_registrar_denuncia);
-
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            // TODO: Consider calling
-            //    ActivityCompat#requestPermissions
-            // here to request the missing permissions, and then overriding
-            //   public void onRequestPermissionsResult(int requestCode, String[] permissions,
-            //                                          int[] grantResults)
-            // to handle the case where the user grants the permission. See the documentation
-            // for ActivityCompat#requestPermissions for more details.
-            return;
-        }
-        verificarLocalizacao(); // buscar localização do usuário
 
 
         // Liga as views do XML com o código
@@ -73,29 +65,24 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
         txtDescricao = findViewById(R.id.txtDescricao);
         btnFoto = findViewById(R.id.btnFoto);
         btnEnviarDenuncia = findViewById(R.id.btnEnviarDenuncia);
-        btnEnviarDenuncia.setEnabled(false); // Bloquear botão para evitar enviar uma denúncia sem localização
+       // btnEnviarDenuncia.setEnabled(false);// Bloquear botão para evitar enviar uma denúncia sem localização
 
-        // Popula o Spinner com a lista de tipo de ocorrência
+        // Configurar o Spinner
         ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(
-                this,
-                R.array.tipo_ocorrencia,
-                android.R.layout.simple_spinner_item
-                );
-
+                this, R.array.tipo_ocorrencia, android.R.layout.simple_spinner_item);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spnOcorrencia.setAdapter(adapter);
 
         // Instância o viewModel utilizando o DenunciaInjector
         viewModel = new ViewModelProvider(this, DenunciaInjector.provideRegistrarDenunciaViewModelFactory(this)).get(RegistrarDenunciaViewModel.class);
 
-        // Evita o envio de localização sem latitude o longitude
-        if(latitude == 0 && longitude == 0.0 ){
-            return;
-        }
+
 
         configurarObservadores();
         configurarClique();
 
+        // buscar localização do usuário
+        verificarLocalizacao();
     }
 
     // Observa o ViewModel, se der sucesso mostra mensagem, erro avisa o usuário
@@ -132,15 +119,17 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
             NivelUrgencia nivel = obterNivelUrgenciaSelecionado();
             String descricao = txtDescricao.getText().toString();
 
-            viewModel.registrar(
-                    tipo,
-                    nivel,
-                    descricao,
-                    latitude,
-                    longitude,
-                    imagem
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                viewModel.registrar(
+                        tipo,
+                        nivel,
+                        descricao,
+                        latitude,
+                        longitude,
+                        imagem
 
-            );
+                );
+            }
         });
     }
 
@@ -182,6 +171,11 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
             if (requestCode == REQ_CAMERA) {
                 Bitmap bitmap = (Bitmap) data.getExtras().get("data");
                 imagem = bitmapParaByteArray(bitmap);
+
+                ImageView imgPreview = findViewById(R.id.imgPreview);
+                imgPreview.setImageBitmap(bitmap);
+                imgPreview.setVisibility(View.VISIBLE);
+
                 Toast.makeText(this, "Foto capturada", Toast.LENGTH_SHORT).show();
             }
 
@@ -189,6 +183,11 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
                 Uri uri = data.getData();
                 Bitmap bitmap = MediaStore.Images.Media.getBitmap(getContentResolver(), uri);
                 imagem = bitmapParaByteArray(bitmap);
+
+                ImageView imgPreview = findViewById(R.id.imgPreview);
+                imgPreview.setImageBitmap(bitmap);
+                imgPreview.setVisibility(View.VISIBLE);
+
                 Toast.makeText(this, "Imagem selecionada", Toast.LENGTH_SHORT).show();
             }
         } catch (Exception e) {
@@ -210,11 +209,11 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
 
         switch (posicao) {
             case 1:
-                return TipoOcorrencia.REDE_DE_ESGOTO;
-            case 2:
                 return TipoOcorrencia.REDE_ELETRICA;
-            case 3:
+            case 2:
                 return TipoOcorrencia.VAZAMENTO_DE_AGUA;
+            case 3:
+                return TipoOcorrencia.REDE_DE_ESGOTO;
             default:
                 return null;
         }
@@ -253,7 +252,8 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
     private void obterLocalizacao() {
         FusedLocationProviderClient fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
 
-        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+        if (ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ActivityCompat.checkSelfPermission(this, Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
             // TODO: Consider calling
             //    ActivityCompat#requestPermissions
             // here to request the missing permissions, and then overriding
@@ -268,6 +268,9 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
                     if (location != null) {
                          latitude = location.getLatitude();
                          longitude = location.getLongitude();
+                         // Ativar botão de enviar denúncia após encontrar localização
+                        btnEnviarDenuncia.setEnabled(true);
+
                         Log.d("GPS", "Lat: " + latitude + " | Long: " + longitude);
                     }
                 })

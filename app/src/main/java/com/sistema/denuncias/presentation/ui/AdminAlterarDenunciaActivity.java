@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
-import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -20,7 +19,6 @@ import com.sistema.denuncias.R;
 import com.sistema.denuncias.application.injector.AdminAlterarInjector;
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.presentation.viewmodel.AdminAlterarDenunciaViewModel;
-import com.sistema.denuncias.presentation.viewmodelfactory.AdminAlterarDenunciaViewModelFactory;
 
 public class AdminAlterarDenunciaActivity extends AppCompatActivity {
 
@@ -60,8 +58,8 @@ public class AdminAlterarDenunciaActivity extends AppCompatActivity {
 
         rgStatus = findViewById(R.id.rgStatus);
 
-        AdminAlterarDenunciaViewModelFactory factory = AdminAlterarInjector.providerAlterar(this);
-        viewModel = new ViewModelProvider(this, factory).get(AdminAlterarDenunciaViewModel.class);
+
+        viewModel = new ViewModelProvider(this, AdminAlterarInjector.providerAlterar(this)).get(AdminAlterarDenunciaViewModel.class);
 
         viewModel.carregarDetalhes(idDenuncia);
         configurarObservador();
@@ -78,10 +76,8 @@ public class AdminAlterarDenunciaActivity extends AppCompatActivity {
                 txtDescricao.setText(denuncia.getDescricao());
                 txtStatus.setText(denuncia.getStatus().name());
                 txtUrgencia.setText(denuncia.getNivelUrgencia().name());
+                txtData.setText(denuncia.getDataHora());
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    txtData.setText(denuncia.getDataFormatada());
-                }
 
                 // Status atual da denúncia
                 if (denuncia.getStatus() == StatusDenuncia.PENDENTE) {

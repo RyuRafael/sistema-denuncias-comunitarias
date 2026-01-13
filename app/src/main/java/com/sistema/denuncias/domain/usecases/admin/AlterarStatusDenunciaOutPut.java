@@ -16,7 +16,7 @@ public class AlterarStatusDenunciaOutPut {
     private String descricao;
     private StatusDenuncia status;
     private NivelUrgencia nivelUrgencia;
-    private LocalDateTime dataHora;
+    private String dataHora;
 
     private byte[] imagem;
     private Double latitude;
@@ -25,7 +25,7 @@ public class AlterarStatusDenunciaOutPut {
     public AlterarStatusDenunciaOutPut(
             TipoOcorrencia tipoOcorrencia, String descricao,
             StatusDenuncia status, NivelUrgencia nivelUrgencia,
-            LocalDateTime dataHora, byte[] imagem,
+            String dataHora, byte[] imagem,
             Double latitude, Double longitude
     ){
         this.tipoOcorrencia = tipoOcorrencia;
@@ -53,11 +53,8 @@ public class AlterarStatusDenunciaOutPut {
     public NivelUrgencia getNivelUrgencia() {
         return nivelUrgencia;
     }
-
-    @RequiresApi(api = Build.VERSION_CODES.O)
-    public String getDataFormatada(){
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
-        return dataHora.format(formatter);
+    public String getDataHora() {
+        return dataHora;
     }
 
     public byte[] getImagem() {

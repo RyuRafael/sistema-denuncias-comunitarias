@@ -3,9 +3,9 @@
 
     <string-array name="tipo_ocorrencia">
         <item>Selecione uma opção</item>
-        <item>Rede de esgoto</item>
-        <item>Rede elétrica</item>
+        <item>Rede de elétrica</item>
         <item>Vazamento de água</item>
+        <item>Rede de esgoto</item>
     </string-array>
 
 </resources>

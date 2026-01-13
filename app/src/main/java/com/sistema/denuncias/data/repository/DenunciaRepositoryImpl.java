@@ -1,8 +1,14 @@
 package com.sistema.denuncias.data.repository;
 
 import com.sistema.denuncias.data.database.dao.DenunciaDao;
+import com.sistema.denuncias.data.database.dao.ImagemDao;
+import com.sistema.denuncias.data.database.dao.LocalizacaoDao;
 import com.sistema.denuncias.data.database.entities.DenunciaEntity;
+import com.sistema.denuncias.data.database.entities.ImagemEntity;
+import com.sistema.denuncias.data.database.entities.LocalizacaoEntity;
 import com.sistema.denuncias.domain.entities.Denuncia;
+import com.sistema.denuncias.domain.entities.Imagem;
+import com.sistema.denuncias.domain.entities.Localizacao;
 import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
@@ -14,10 +20,17 @@ import java.util.List;
 public class DenunciaRepositoryImpl implements DenunciaRepository {
 
     private final DenunciaDao denunciaDao;
+    private final ImagemDao imagemDao;
+    private final LocalizacaoDao localizacaoDao;
 
-    public DenunciaRepositoryImpl(DenunciaDao denunciaDao) {
+
+
+    public DenunciaRepositoryImpl(DenunciaDao denunciaDao, ImagemDao imagemDao, LocalizacaoDao localizacaoDao) {
         this.denunciaDao = denunciaDao;
+        this.imagemDao = imagemDao;
+        this.localizacaoDao = localizacaoDao;
     }
+
 
     // Salvar denúncia no db
 
@@ -96,6 +109,7 @@ public class DenunciaRepositoryImpl implements DenunciaRepository {
         entity.setDescricao(denuncia.getDescricao());
         entity.setStatusDenuncia(statusDenuncia);
         entity.setVericidade(denuncia.isVericidade());
+        entity.setDataHora(denuncia.getDataHora());
 
 
         return entity;
@@ -113,6 +127,27 @@ public class DenunciaRepositoryImpl implements DenunciaRepository {
         denuncia.setDescricao(entity.getDescricao());
         denuncia.setStatus(StatusDenuncia.valueOf(entity.getStatusDenuncia()));
         denuncia.setVericidade(entity.isVericidade());
+        denuncia.setDataHora(entity.getDataHora());
+
+
+        if (entity.getIdImagem() != null) {
+            ImagemEntity imgEnt = imagemDao.buscarPorId(entity.getIdImagem());
+            if (imgEnt != null) {
+                Imagem imagem = new Imagem(imgEnt.getArquivo());
+                imagem.setId(imgEnt.getId());
+                imagem.setArquivo(imgEnt.getArquivo());
+                denuncia.setImagem(imagem);
+            }
+        }
+
+        if (entity.getIdLocalizacao() != null) {
+            LocalizacaoEntity locEnt = localizacaoDao.buscarPorId(entity.getIdLocalizacao());
+            if (locEnt != null) {
+                Localizacao loc = new Localizacao(locEnt.getLatitude(), locEnt.getLongitude());
+                loc.setId(locEnt.getId());
+                denuncia.setLocalizacao(loc);
+            }
+        }
 
         return denuncia;
     }

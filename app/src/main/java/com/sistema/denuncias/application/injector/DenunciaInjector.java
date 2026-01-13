@@ -39,7 +39,7 @@ public final class DenunciaInjector {
         // Repositories
         UsuarioRepository usuarioRepository = new UsuarioRepositoryImpl(usuarioDao);
 
-        DenunciaRepository denunciaRepository = new DenunciaRepositoryImpl(denunciaDao);
+        DenunciaRepository denunciaRepository = new DenunciaRepositoryImpl(denunciaDao, imagemDao, localizacaoDao);
 
         // Services
         ImagemService imagemService = new ImagemServiceImpl(imagemDao);
@@ -47,7 +47,7 @@ public final class DenunciaInjector {
         LocalizacaoService localizacaoService = new LocalizacaoServiceImpl(localizacaoDao);
 
         // Auth
-        AuthSession authSession = new AuthSessionImpl();
+        AuthSession authSession = AuthInjector.provideAuthSession();
 
         RegistrarDenunciaUseCase useCase =
                 new RegistrarDenunciaUseCase(

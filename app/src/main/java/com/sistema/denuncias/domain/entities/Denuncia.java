@@ -9,6 +9,7 @@ import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 
 public class Denuncia {
@@ -21,9 +22,13 @@ public class Denuncia {
     private Usuario usuario;
     private Localizacao localizacao;
     private Imagem imagem;
-    private LocalDateTime dataHora;
+    private String dataHora;
 
-    public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Usuario usuario, LocalDateTime dataHora){
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public Denuncia(TipoOcorrencia tipoOcorrencia, NivelUrgencia nivelUrgencia, String descricao, Usuario usuario){
+
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        LocalDateTime dataHora = LocalDateTime.now();
 
         if(validarDescricao(descricao)){
             throw new RuntimeException("Descrição obrigatória");
@@ -43,7 +48,7 @@ public class Denuncia {
         this.descricao = descricao;
         this.usuario = usuario;
         this.status = StatusDenuncia.PENDENTE;
-        this.dataHora = dataHora;
+        this.dataHora = dataHora.format(dtf);
     }
 
     public Denuncia() {
@@ -121,11 +126,11 @@ public class Denuncia {
         this.imagem = imagem;
     }
 
-    public LocalDateTime getDataHora() {
+    public String getDataHora() {
         return dataHora;
     }
 
-    public void setDataHora(LocalDateTime dataHora) {
+    public void setDataHora(String dataHora) {
         this.dataHora = dataHora;
     }
 
