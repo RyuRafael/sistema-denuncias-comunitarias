@@ -16,15 +16,15 @@ public class LocalizacaoServiceImpl implements LocalizacaoService {
     public Localizacao anexarLocalizacao(Double latitude, Double longitude) {
 
         LocalizacaoEntity localizacaoEntity = new LocalizacaoEntity();
+        Localizacao localizacao = new Localizacao(latitude, longitude);
 
         localizacaoEntity.setLatitude(latitude);
         localizacaoEntity.setLongitude(longitude);
 
-        localizacaoDao.anexarLocalizacao(localizacaoEntity);
+        // Capturar o id gerado pelo banco de dados
+        Long idGerado = localizacaoDao.anexarLocalizacao(localizacaoEntity);
 
-        Localizacao localizacao = new Localizacao(latitude, longitude);
-
-        localizacao.setId(localizacaoEntity.getId());
+        localizacao.setId(idGerado);
         localizacao.setLatitude(localizacaoEntity.getLatitude());
         localizacao.setLongitude(localizacaoEntity.getLongitude());
 

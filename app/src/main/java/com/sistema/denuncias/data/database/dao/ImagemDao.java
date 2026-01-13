@@ -10,7 +10,7 @@ import com.sistema.denuncias.data.database.entities.ImagemEntity;
 public interface ImagemDao {
 
     @Insert()
-    void anexarImagem(ImagemEntity imagemEntity);
+    Long anexarImagem(ImagemEntity imagemEntity);
 
     @Query("SELECT * FROM imagem WHERE id_imagem = :id LIMIT 1")
     ImagemEntity buscarPorId(Long id);

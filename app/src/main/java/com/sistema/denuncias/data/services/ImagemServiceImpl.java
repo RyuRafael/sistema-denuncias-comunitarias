@@ -13,20 +13,16 @@ public class ImagemServiceImpl implements ImagemService {
         this.imagemDao = imagemDao;
     }
 
-    @Override
     public Imagem anexarImagem(byte[] arquivo) {
-
-        if (arquivo == null || arquivo.length == 0) {
-            throw new RuntimeException("Arquivo de imagem inválido");
-        }
-
         ImagemEntity imagemEntity = new ImagemEntity();
         imagemEntity.setArquivo(arquivo);
-        imagemDao.anexarImagem(imagemEntity);
+
+        // Capturar o id da imagem gerado pelo banco
+        long idGerado = imagemDao.anexarImagem(imagemEntity);
 
         Imagem imagem = new Imagem(arquivo);
-        imagem.setId(imagemEntity.getId());
-        imagem.setArquivo(imagemEntity.getArquivo());
+        imagem.setId(idGerado);
+        imagem.setArquivo(arquivo);
 
         return imagem;
     }

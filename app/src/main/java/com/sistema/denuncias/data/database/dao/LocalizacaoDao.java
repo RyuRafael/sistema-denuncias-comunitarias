@@ -10,7 +10,7 @@ import com.sistema.denuncias.data.database.entities.LocalizacaoEntity;
 public interface LocalizacaoDao {
 
     @Insert()
-    void anexarLocalizacao(LocalizacaoEntity localizacao);
+    Long anexarLocalizacao(LocalizacaoEntity localizacao);
 
     @Query("SELECT * FROM localizacao WHERE id_localizacao = :id LIMIT 1")
     LocalizacaoEntity buscarPorId(Long id);

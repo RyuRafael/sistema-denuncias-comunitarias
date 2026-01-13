@@ -15,7 +15,7 @@ public class ImagemEntity {
     @ColumnInfo(name = "url")
     private String url;
 
-    @ColumnInfo(name = "arquivo")
+    @ColumnInfo(name = "arquivo", typeAffinity = ColumnInfo.BLOB)
     private byte[] arquivo;
 
     public Long getId() {

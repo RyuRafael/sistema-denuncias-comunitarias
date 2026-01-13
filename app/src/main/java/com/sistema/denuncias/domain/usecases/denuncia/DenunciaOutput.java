@@ -1,24 +1,8 @@
 package com.sistema.denuncias.domain.usecases.denuncia;
 
-import android.os.Build;
-
-import androidx.annotation.RequiresApi;
-
 import com.sistema.denuncias.domain.enums.NivelUrgencia;
 import com.sistema.denuncias.domain.enums.StatusDenuncia;
 import com.sistema.denuncias.domain.enums.TipoOcorrencia;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-
-
-
-
-/**
- * DenunciaOutput
- * Usado por:
- * - RegistrarDenunciaUseCase (construtor simples)
- * - BuscarDenunciaPorIdUseCase (construtor completo)
- */
 
 public class DenunciaOutput {
 

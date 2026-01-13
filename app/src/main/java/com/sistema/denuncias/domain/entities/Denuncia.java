@@ -51,6 +51,7 @@ public class Denuncia {
         this.dataHora = dataHora.format(dtf);
     }
 
+
     public Denuncia() {
     }
 

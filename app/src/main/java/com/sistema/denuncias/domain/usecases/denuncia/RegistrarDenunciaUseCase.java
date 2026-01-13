@@ -1,5 +1,7 @@
 package com.sistema.denuncias.domain.usecases.denuncia;
 
+import android.os.Build;
+
 import com.sistema.denuncias.application.auth.AuthSession;
 import com.sistema.denuncias.domain.entities.Denuncia;
 import com.sistema.denuncias.domain.entities.Imagem;
@@ -9,8 +11,6 @@ import com.sistema.denuncias.domain.repository.DenunciaRepository;
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
 import com.sistema.denuncias.domain.services.ImagemService;
 import com.sistema.denuncias.domain.services.LocalizacaoService;
-
-import java.time.LocalDateTime;
 
 public class RegistrarDenunciaUseCase {
 
@@ -51,7 +51,10 @@ public class RegistrarDenunciaUseCase {
 
 
         // Cria denúncia
-        Denuncia denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao, usuario);
+        Denuncia denuncia = null;
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            denuncia = new Denuncia(input.tipoOcorrencia, input.nivelUrgencia, input.descricao, usuario);
+        }
 
         if (input.imagem != null) {
             Imagem imagem = imagemService.anexarImagem(input.imagem);

@@ -23,8 +23,6 @@ public class DenunciaRepositoryImpl implements DenunciaRepository {
     private final ImagemDao imagemDao;
     private final LocalizacaoDao localizacaoDao;
 
-
-
     public DenunciaRepositoryImpl(DenunciaDao denunciaDao, ImagemDao imagemDao, LocalizacaoDao localizacaoDao) {
         this.denunciaDao = denunciaDao;
         this.imagemDao = imagemDao;
@@ -110,7 +108,6 @@ public class DenunciaRepositoryImpl implements DenunciaRepository {
         entity.setStatusDenuncia(statusDenuncia);
         entity.setVericidade(denuncia.isVericidade());
         entity.setDataHora(denuncia.getDataHora());
-
 
         return entity;
     }

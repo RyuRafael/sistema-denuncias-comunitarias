@@ -6,7 +6,8 @@ public class Imagem {
     private byte[] arquivo;
     private String url;
     private double tamanho;
-    public Imagem(byte[] url) {
+    public Imagem(byte[] arquivo) {
+        this.arquivo = arquivo;
     }
 
     public Long getId() {
