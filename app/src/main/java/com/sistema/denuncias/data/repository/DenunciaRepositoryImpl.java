@@ -92,6 +92,16 @@ public class DenunciaRepositoryImpl implements DenunciaRepository {
         return  denuncias;
     }
 
+    // Alterar Status da denúncia
+    @Override
+    public void alterar(Denuncia denuncia) {
+        DenunciaEntity entity = new DenunciaEntity();
+
+        String status= denuncia.getStatus().name();
+
+        denunciaDao.alterar(status, denuncia.getId());
+    }
+
     // Enviar dados da denúncia para toEntity
     private DenunciaEntity toEntity(Denuncia denuncia){
         DenunciaEntity entity = new DenunciaEntity();

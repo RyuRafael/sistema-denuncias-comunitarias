@@ -31,6 +31,9 @@ public class AlterarStatusDenunciaUseCase {
             throw new RuntimeException("Denúncia não encontrada");
         }
 
+        denuncia.alterarStatus(status);
+        denunciaRepository.alterar(denuncia);
+
         AlterarStatusDenunciaOutPut output = new AlterarStatusDenunciaOutPut(
 
                 denuncia.getTipoOcorrencia(),
@@ -42,9 +45,6 @@ public class AlterarStatusDenunciaUseCase {
                 denuncia.getLocalizacao() != null ? denuncia.getLocalizacao().getLatitude() : null,
                 denuncia.getLocalizacao() != null ? denuncia.getLocalizacao().getLongitude() : null
         );
-
-        denuncia.alterarStatus(status);
-        denunciaRepository.salvar(denuncia);
 
         return  output;
     }

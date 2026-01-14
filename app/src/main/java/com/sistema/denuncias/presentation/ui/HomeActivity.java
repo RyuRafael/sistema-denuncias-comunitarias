@@ -12,9 +12,12 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import com.sistema.denuncias.R;
+import com.sistema.denuncias.application.auth.AuthSession;
+import com.sistema.denuncias.application.injector.AuthInjector;
 import com.sistema.denuncias.application.injector.HomeInjector;
 import com.sistema.denuncias.presentation.ui.adapter.DenunciaAdapter;
 import com.sistema.denuncias.presentation.viewmodel.HomeViewModel;
+
 
 public class HomeActivity extends AppCompatActivity {
 
@@ -32,7 +35,15 @@ public class HomeActivity extends AppCompatActivity {
         fabNovaDenuncia = findViewById(R.id.fabNovaDenuncia);
 
         adapter = new DenunciaAdapter(idDenuncia -> {
-            Intent intent = new Intent(this, DetalheDenunciaActivity.class);
+            Intent intent;
+
+            if(isAdmin()){
+                intent = new Intent(this, AdminAlterarDenunciaActivity.class);
+            }
+            else{
+                intent = new Intent(this, DetalheDenunciaActivity.class);
+            }
+
             intent.putExtra("idDenuncia", idDenuncia);
             startActivity(intent);
         });
@@ -66,5 +77,11 @@ public class HomeActivity extends AppCompatActivity {
                     new Intent(this, RegistrarDenunciaActivity.class)
             );
         });
+    }
+
+    private boolean isAdmin(){
+        AuthSession authSession = AuthInjector.provideAuthSession();
+
+        return authSession.isAdmin();
     }
 }

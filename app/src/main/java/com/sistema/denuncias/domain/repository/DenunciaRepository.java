@@ -19,4 +19,6 @@ public interface DenunciaRepository {
 
     // Listar todas as denúncias de um usuário
     List<Denuncia> listarDenunciasUser(Long idUsuario);
+
+    void alterar(Denuncia denuncia);
 }

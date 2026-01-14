@@ -29,4 +29,8 @@ public interface DenunciaDao {
 
     @Query("SELECT COUNT(*) FROM denuncia WHERE vericidade = 0 AND id_usuario = :idUsuario")
     int quantidadeDenunciasFalsas(Long idUsuario);
+
+    // Alterar status da denúncia
+    @Query("UPDATE denuncia SET status_denuncia = :novoStatus Where id_denuncia = :idDenuncia")
+    void alterar(String novoStatus, Long idDenuncia);
 }

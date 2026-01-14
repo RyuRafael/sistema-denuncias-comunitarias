@@ -154,13 +154,6 @@ public class Denuncia {
     // Alterar status da denúncia
     public void alterarStatus(StatusDenuncia novoStatus) {
 
-        if (this.status == StatusDenuncia.CONCLUIDO) {
-            throw new RuntimeException("Denúncia já concluída");
-        }
-        if (novoStatus != StatusDenuncia.CONCLUIDO) {
-            throw new RuntimeException("Status inválido");
-        }
-
         this.status = novoStatus;
     }
 

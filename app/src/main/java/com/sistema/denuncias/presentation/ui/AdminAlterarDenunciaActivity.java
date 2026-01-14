@@ -27,7 +27,7 @@ public class AdminAlterarDenunciaActivity extends AppCompatActivity {
     // Variáveis que recebe os detalhes da denúncia
     private TextView txtTipo, txtDescricao, txtStatus, txtUrgencia, txtData;
     private ImageView imgDenuncia;
-    private Long idDenuncia;
+    private Long idDenuncia = -1L;
     private RadioGroup rgStatus;
 
     // Botão de alterar Status da denúncia e abrir mapa

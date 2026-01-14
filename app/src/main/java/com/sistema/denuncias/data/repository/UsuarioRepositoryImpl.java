@@ -1,14 +1,12 @@
 package com.sistema.denuncias.data.repository;
 
 import com.sistema.denuncias.data.database.dao.UsuarioDao;
-import com.sistema.denuncias.data.database.entities.DenunciaEntity;
 import com.sistema.denuncias.data.database.entities.UsuarioEntity;
 import com.sistema.denuncias.domain.entities.Usuario;
 import com.sistema.denuncias.domain.enums.TipoUsuario;
 import com.sistema.denuncias.domain.repository.UsuarioRepository;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.List;
 
 
