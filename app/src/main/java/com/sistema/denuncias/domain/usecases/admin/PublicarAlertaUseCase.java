@@ -1,5 +1,9 @@
 package com.sistema.denuncias.domain.usecases.admin;
 
+import android.os.Build;
+
+import androidx.annotation.RequiresApi;
+
 import com.sistema.denuncias.application.auth.AuthSession;
 import com.sistema.denuncias.domain.entities.Alerta;
 import com.sistema.denuncias.domain.repository.AlertaRepository;
@@ -17,6 +21,7 @@ public class PublicarAlertaUseCase {
         this.authSession = authSession;
     }
 
+    @RequiresApi(api = Build.VERSION_CODES.O)
     public AdminOutPut publicarAlerta(AdminInput input){
 
         if(!authSession.isAutenticado()){
@@ -26,7 +31,7 @@ public class PublicarAlertaUseCase {
             throw new RuntimeException("Usuário não autorizado");
         }
 
-        Alerta alerta = new Alerta(input.tituloAlerta, input.descricaoAlerta, input.nivelPerigo, LocalDateTime.now());
+        Alerta alerta = new Alerta(input.tituloAlerta, input.descricaoAlerta, input.nivelPerigo);
 
         // Salvar alerta
         Alerta salvar = alertaRepository.salvar(alerta);

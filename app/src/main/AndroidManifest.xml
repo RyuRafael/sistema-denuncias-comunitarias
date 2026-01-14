@@ -43,6 +43,9 @@
         <!-- CRIAR DENÚNCIA -->
         <activity android:name=".presentation.ui.RegistrarDenunciaActivity" />
 
+        <activity android:name=".presentation.ui.AlertasActivity" />
+
+
     </application>
 
 </manifest>

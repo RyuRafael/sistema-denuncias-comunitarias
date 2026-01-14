@@ -7,17 +7,22 @@ import androidx.annotation.RequiresApi;
 import com.sistema.denuncias.domain.enums.NivelPerigo;
 
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 public class Alerta {
     private Long id;
     private String titulo;
     private String descricao;
     private NivelPerigo nivelPerigo;
-    private LocalDateTime dataHora;
+    private String dataHora;
 
     private Usuario usuario;
 
-    public Alerta(String titulo, String descricao, NivelPerigo nivelPerigo, LocalDateTime dataHora) {
+    @RequiresApi(api = Build.VERSION_CODES.O)
+    public Alerta(String titulo, String descricao, NivelPerigo nivelPerigo) {
+
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        LocalDateTime dataHora = LocalDateTime.now();
 
         if(validarTitulo(titulo)){
            throw new RuntimeException("Titulo é obrigatório");
@@ -32,7 +37,7 @@ public class Alerta {
         this.titulo = titulo;
         this.descricao = descricao;
         this.nivelPerigo = nivelPerigo;
-        this.dataHora = dataHora;
+        this.dataHora = dataHora.format(dtf);
     }
 
     public Alerta() {
@@ -70,11 +75,11 @@ public class Alerta {
         this.nivelPerigo = nivelPerigo;
     }
 
-    public LocalDateTime getDataHora() {
+    public String getDataHora() {
         return dataHora;
     }
 
-    public void setDataHora(LocalDateTime dataHora) {
+    public void setDataHora(String dataHora) {
         this.dataHora = dataHora;
     }
 

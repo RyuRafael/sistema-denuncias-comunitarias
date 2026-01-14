@@ -28,7 +28,7 @@ public class AlertaRepositoryImpl implements AlertaRepository {
         return alerta;
     }
 
-    public List<Alerta> listaAlarte() {
+    public List<Alerta> listaAlerta() {
 
         List<AlertaEntity> entityList = alertaDao.listaAlerta();
         List<Alerta> alertas = new ArrayList<>();

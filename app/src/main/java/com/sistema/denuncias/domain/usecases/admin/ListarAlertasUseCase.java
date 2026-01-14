@@ -14,6 +14,6 @@ public class ListarAlertasUseCase {
     }
 
     public List<Alerta> listarAlerta(){
-      return alertaRepository.listaAlarte();
+      return alertaRepository.listaAlerta();
     }
 }

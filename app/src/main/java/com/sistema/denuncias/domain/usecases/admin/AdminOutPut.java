@@ -7,9 +7,9 @@ public class AdminOutPut {
     private final String titulo;
     private final String descricao;
     private final NivelPerigo nivelPerigo;
-    private final LocalDateTime dataHora;
+    private final String dataHora;
 
-    public AdminOutPut(String titulo, String descricao, NivelPerigo nivelPerigo, LocalDateTime dataHora) {
+    public AdminOutPut(String titulo, String descricao, NivelPerigo nivelPerigo, String dataHora) {
         this.titulo = titulo;
         this.descricao = descricao;
         this.nivelPerigo = nivelPerigo;
@@ -28,7 +28,7 @@ public class AdminOutPut {
         return nivelPerigo;
     }
 
-    public LocalDateTime getDataHora() {
+    public String getDataHora() {
         return dataHora;
     }
 }

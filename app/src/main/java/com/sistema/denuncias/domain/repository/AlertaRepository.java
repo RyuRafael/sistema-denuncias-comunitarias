@@ -7,5 +7,5 @@ import java.util.List;
 public interface AlertaRepository {
 
     Alerta salvar(Alerta alerta);
-    List<Alerta> listaAlarte();
+    List<Alerta> listaAlerta();
 }
