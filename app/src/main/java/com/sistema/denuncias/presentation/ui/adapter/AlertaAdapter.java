@@ -1,7 +1,5 @@
 package com.sistema.denuncias.presentation.ui.adapter;
 
-import static com.sistema.denuncias.domain.enums.NivelPerigo.ALTO;
-
 import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -51,17 +49,19 @@ public class AlertaAdapter extends RecyclerView.Adapter<AlertaAdapter.ViewHolder
         holder.txtData.setText(alerta.getDataHora());
         holder.txtNivel.setText(alerta.getNivelPerigo().name());
 
-        // Definir a cor do texto com base no nível de perigo
         int cor;
         switch (alerta.getNivelPerigo()) {
             case ALTO:
-                cor = Color.RED;
+                cor = Color.parseColor("#FF0000"); // Vermelho
                 break;
             case MODERADO:
                 cor = Color.parseColor("#FFA500"); // Laranja
                 break;
+            case BAIXO:
+                cor = Color.parseColor("#008000"); // Verde
+                break;
             default:
-                cor = Color.GRAY;
+                cor = Color.parseColor("#008000"); // Verde
                 break;
         }
         holder.txtNivel.setTextColor(cor);

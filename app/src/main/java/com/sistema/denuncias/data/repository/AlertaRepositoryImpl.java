@@ -53,6 +53,7 @@ public class AlertaRepositoryImpl implements AlertaRepository {
         entity.setTitulo(alerta.getTitulo());
         entity.setDescricao(alerta.getDescricao());
         entity.setNivelPerigo(nivelPerigo);
+        entity.setDataHora(alerta.getDataHora());
 
         return entity;
     }
@@ -66,10 +67,10 @@ public class AlertaRepositoryImpl implements AlertaRepository {
         usuario.setId(entity.getId());
 
         alerta.setId(entity.getId());
-        alerta.setUsuario(usuario);
         alerta.setTitulo(entity.getTitulo());
         alerta.setDescricao(entity.getDescricao());
         alerta.setNivelPerigo(NivelPerigo.valueOf(entity.getNivelPerigo()));
+        alerta.setDataHora(entity.getDataHora());
 
         return alerta;
     }

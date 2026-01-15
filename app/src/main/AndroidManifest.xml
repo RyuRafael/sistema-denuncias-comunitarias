@@ -44,6 +44,8 @@
         <activity android:name=".presentation.ui.RegistrarDenunciaActivity" />
 
         <activity android:name=".presentation.ui.AlertasActivity" />
+        <activity android:name=".presentation.ui.PublicarAlertaActivity" />
+
 
 
     </application>

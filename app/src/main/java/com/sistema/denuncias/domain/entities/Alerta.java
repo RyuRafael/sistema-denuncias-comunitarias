@@ -19,7 +19,7 @@ public class Alerta {
     private Usuario usuario;
 
     @RequiresApi(api = Build.VERSION_CODES.O)
-    public Alerta(String titulo, String descricao, NivelPerigo nivelPerigo) {
+    public Alerta(String titulo, String descricao, NivelPerigo nivelPerigo, Usuario usuario) {
 
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
         LocalDateTime dataHora = LocalDateTime.now();
@@ -38,6 +38,7 @@ public class Alerta {
         this.descricao = descricao;
         this.nivelPerigo = nivelPerigo;
         this.dataHora = dataHora.format(dtf);
+        this.usuario = usuario;
     }
 
     public Alerta() {

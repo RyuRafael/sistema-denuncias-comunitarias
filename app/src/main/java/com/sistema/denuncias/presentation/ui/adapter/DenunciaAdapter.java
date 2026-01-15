@@ -1,5 +1,6 @@
 package com.sistema.denuncias.presentation.ui.adapter;
 
+import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -54,6 +55,23 @@ public class DenunciaAdapter
         holder.txtTipo.setText(denuncia.getTipoOcorrencia().name());
         holder.txtDescricao.setText(denuncia.getDescricao());
         holder.txtStatus.setText(denuncia.getStatus().name());
+
+        int cor;
+
+        switch (denuncia.getStatus()) {
+            case CONCLUIDO:
+                cor = Color.parseColor("#008000"); // Verde
+                break;
+            case PENDENTE:
+                cor = Color.parseColor("#FFA500"); // Laranja
+                break;
+            default:
+                cor = Color.parseColor("#FF0000"); // Vermelho
+                break;
+
+        }
+
+        holder.txtStatus.setTextColor(cor);
 
         holder.itemView.setOnClickListener(v ->
                 listener.onClick(denuncia.getId())

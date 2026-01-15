@@ -34,15 +34,11 @@ public class AlertasActivity extends AppCompatActivity {
         rvList = findViewById(R.id.rvList);
         fabNovoAlerta = findViewById(R.id.fabNovoAlerta);
 
-        adapter = new AlertaAdapter(idAlerta -> {
-            Intent intent;
+        if (!isAdmin()) {
+            fabNovoAlerta.setVisibility(View.GONE);
+        }
 
-            if(isAdmin()){
-                intent = new Intent(this, PublicarAlertaActivity.class);}
-            if (!isAdmin()) {
-                fabNovoAlerta.setVisibility(View.GONE);
-            }
-        });
+        adapter = new AlertaAdapter(idAlerta -> {});
 
 
        rvList.setLayoutManager(new LinearLayoutManager(this));

@@ -38,17 +38,27 @@
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
+            android:layout_marginTop="30dp">
+
+            <TextView
+                android:id="@+id/lblNivelFixo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:text="Nível de Alerta: "
+                android:textStyle="bold"
+                android:textAllCaps="true"
+                android:textColor="#333333"
+                android:textSize="12sp" />
 
             <TextView
                 android:id="@+id/txtNivel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_alignParentStart="true"
-                android:text="NÍVEL"
+                android:layout_toEndOf="@id/lblNivelFixo"
+                android:text="VALOR"
                 android:textStyle="bold"
                 android:textAllCaps="true"
-                android:textColor="@color/design_default_color_primary"
                 android:textSize="12sp" />
 
             <TextView

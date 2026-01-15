@@ -9,6 +9,7 @@ public class AdminOutPut {
     private final NivelPerigo nivelPerigo;
     private final String dataHora;
 
+
     public AdminOutPut(String titulo, String descricao, NivelPerigo nivelPerigo, String dataHora) {
         this.titulo = titulo;
         this.descricao = descricao;
