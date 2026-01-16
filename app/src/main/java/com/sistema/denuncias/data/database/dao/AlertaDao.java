@@ -16,4 +16,7 @@ public interface AlertaDao {
 
     @Query("SELECT * FROM alerta")
     List<AlertaEntity> listaAlerta();
+
+    @Query("DELETE FROM alerta WHERE id_alerta = :idAlerta ")
+       void excluirAlerta(Long idAlerta);
 }

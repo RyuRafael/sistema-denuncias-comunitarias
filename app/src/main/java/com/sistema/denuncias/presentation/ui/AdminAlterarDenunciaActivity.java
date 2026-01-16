@@ -127,6 +127,7 @@ public class AdminAlterarDenunciaActivity extends AppCompatActivity {
             if(alterar != null){
                 txtStatus.setText(alterar.getStatus().name()); // Atualizar texto do status da denúncia
                 Toast.makeText(this, "Denúncia atualizada!", Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
 

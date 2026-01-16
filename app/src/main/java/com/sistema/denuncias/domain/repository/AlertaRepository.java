@@ -8,4 +8,6 @@ public interface AlertaRepository {
 
     Alerta salvar(Alerta alerta);
     List<Alerta> listaAlerta();
+
+    void excluirAlerta(Long idAlerta);
 }

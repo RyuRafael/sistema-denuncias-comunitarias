@@ -4,7 +4,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,7 +12,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.sistema.denuncias.R;
 import com.sistema.denuncias.application.injector.CadastroInjector;
 import com.sistema.denuncias.presentation.viewmodel.CadastroViewModel;
-import com.sistema.denuncias.presentation.viewmodelfactory.CadastroViewModelFactory;
 
 public class CadastroActivity extends AppCompatActivity {
 
@@ -50,6 +48,7 @@ public class CadastroActivity extends AppCompatActivity {
 
                 // Após cadastro, retorna a tela de login
                startActivity(new Intent(this, LoginActivity.class));
+               finish();
             }
         });
 

@@ -38,7 +38,15 @@ public class AlertasActivity extends AppCompatActivity {
             fabNovoAlerta.setVisibility(View.GONE);
         }
 
-        adapter = new AlertaAdapter(idAlerta -> {});
+        // Chamar a tela de excluir alerta
+        adapter = new AlertaAdapter(idAlerta -> {
+            // Verificar se o usuário é um administrador antes de abrir a tela de excluir
+            if (isAdmin()) {
+                Intent intent = new Intent(this, ExcluirAlertaActivity.class);
+                intent.putExtra("idAlerta", idAlerta);
+                startActivity(intent);
+            }
+        });
 
 
        rvList.setLayoutManager(new LinearLayoutManager(this));
@@ -96,4 +104,12 @@ public class AlertasActivity extends AppCompatActivity {
             return id == R.id.nav_alertas;
         });
     }
+
+    // Atualiza a lista de alertas quando a eu excluo ou crio um novo alerta
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (viewModel != null) {
+            viewModel.carregarAlertas();
+        }}
 }

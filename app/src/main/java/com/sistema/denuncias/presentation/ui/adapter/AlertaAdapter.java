@@ -66,7 +66,11 @@ public class AlertaAdapter extends RecyclerView.Adapter<AlertaAdapter.ViewHolder
         }
         holder.txtNivel.setTextColor(cor);
 
-        holder.itemView.setOnClickListener(v -> listener.onClick(alerta.getId()));
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null && alerta.getId() != null) {
+                listener.onClick(alerta.getId());
+            }
+        });
 
     }
 

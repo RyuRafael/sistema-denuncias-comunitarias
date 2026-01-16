@@ -80,16 +80,17 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
+    // Verificar se o usuário que está logado é um administrador
     private boolean isAdmin(){
         AuthSession authSession = AuthInjector.provideAuthSession();
 
         return authSession.isAdmin();
     }
 
+    // Configurar botão para navegar para tela de alertas
     private void configurarBottomNavigation() {
-        BottomNavigationView bottomNav = findViewById(R.id.bottomNavigation);
 
-        // Define o item "Alertas" como selecionado por padrão nesta tela
+        BottomNavigationView bottomNav = findViewById(R.id.bottomNavigation);
         bottomNav.setSelectedItemId(R.id.nav_home);
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -104,4 +105,12 @@ public class HomeActivity extends AppCompatActivity {
             return id == R.id.nav_home;
         });
     }
+
+    // Atualiza a lista de Denúncias quando registada uma nova denúncia
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (homeViewModel != null) {
+            homeViewModel.carregarDenuncias();
+        }}
 }

@@ -90,6 +90,7 @@ public class RegistrarDenunciaActivity extends AppCompatActivity {
         viewModel.getSucesso().observe(this, output -> {
             if(output != null){
                 Toast.makeText(this, "Denúncia enviada com sucesso!", Toast.LENGTH_SHORT).show();
+                finish();
             }
         });
 

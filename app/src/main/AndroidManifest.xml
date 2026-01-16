@@ -45,8 +45,7 @@
 
         <activity android:name=".presentation.ui.AlertasActivity" />
         <activity android:name=".presentation.ui.PublicarAlertaActivity" />
-
-
+        <activity android:name=".presentation.ui.ExcluirAlertaActivity" />
 
     </application>
 

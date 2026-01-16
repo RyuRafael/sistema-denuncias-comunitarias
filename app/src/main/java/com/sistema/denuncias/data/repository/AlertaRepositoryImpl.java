@@ -40,6 +40,13 @@ public class AlertaRepositoryImpl implements AlertaRepository {
         return alertas;
     }
 
+    // Excluir alerta
+    @Override
+    public void excluirAlerta(Long idAlerta) {
+
+        alertaDao.excluirAlerta(idAlerta);
+    }
+
     // Enviar dados do objeto para toEntity
 
     private AlertaEntity toEntity(Alerta alerta){
