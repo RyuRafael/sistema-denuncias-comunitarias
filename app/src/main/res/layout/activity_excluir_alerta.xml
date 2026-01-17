@@ -14,7 +14,7 @@
         android:text="Gerenciar Alerta"
         android:textSize="22sp"
         android:textStyle="bold"
-        android:textColor="@color/black"
+        android:textColor="@android:color/black"
         android:layout_marginBottom="32dp"/>
 
     <com.google.android.material.card.MaterialCardView
@@ -74,16 +74,7 @@
         android:textStyle="bold"
         android:backgroundTint="#D32F2F"
         android:textColor="@android:color/white"
+        android:layout_marginBottom="64dp"
         app:cornerRadius="8dp" />
-
-    <Button
-        android:id="@+id/btnCancelar"
-        style="@style/Widget.MaterialComponents.Button.TextButton"
-        android:layout_width="match_parent"
-        android:layout_height="56dp"
-        android:layout_marginTop="8dp"
-        android:text="Voltar"
-        android:textColor="#757575"
-        android:onClick="onBackPressed" />
 
 </LinearLayout>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">denuncias</string>
+    <string name="app_name">Alerta Cidadão</string>
 
     <string-array name="tipo_ocorrencia">
         <item>Selecione uma opção</item>
